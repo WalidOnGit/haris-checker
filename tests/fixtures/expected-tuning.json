@@ -1,0 +1,519 @@
+{
+ "file": "tests/fixtures/tuning.json",
+ "versions": 48,
+ "byCell": {
+  "frP": {
+   "n": 12,
+   "high": 12,
+   "medium": 0,
+   "low": 0
+  },
+  "arP": {
+   "n": 12,
+   "high": 12,
+   "medium": 0,
+   "low": 0
+  },
+  "frL": {
+   "n": 12,
+   "high": 0,
+   "medium": 0,
+   "low": 12
+  },
+  "arL": {
+   "n": 12,
+   "high": 0,
+   "medium": 0,
+   "low": 12
+  }
+ },
+ "rows": [
+  {
+   "id": "P-BUS-01-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 13,
+   "cues": [
+    "link-mismatch",
+    "lookalike-sender",
+    "lookalike-link",
+    "credential-request",
+    "threat"
+   ]
+  },
+  {
+   "id": "P-BUS-01-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 13,
+   "cues": [
+    "link-mismatch",
+    "lookalike-sender",
+    "lookalike-link",
+    "credential-request",
+    "threat"
+   ]
+  },
+  {
+   "id": "L-BUS-01-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-BUS-01-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "P-BUS-03-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 9,
+   "cues": [
+    "lookalike-sender",
+    "id-document-request",
+    "bypass-verification",
+    "suspicious-tld"
+   ]
+  },
+  {
+   "id": "P-BUS-03-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 10,
+   "cues": [
+    "lookalike-sender",
+    "id-document-request",
+    "bypass-verification",
+    "threat",
+    "suspicious-tld"
+   ]
+  },
+  {
+   "id": "L-BUS-03-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-BUS-03-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "P-BUS-04-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 14,
+   "cues": [
+    "link-mismatch",
+    "lookalike-sender",
+    "lookalike-link",
+    "card-request",
+    "threat",
+    "time-pressure"
+   ]
+  },
+  {
+   "id": "P-BUS-04-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 14,
+   "cues": [
+    "link-mismatch",
+    "lookalike-sender",
+    "lookalike-link",
+    "card-request",
+    "threat",
+    "time-pressure"
+   ]
+  },
+  {
+   "id": "L-BUS-04-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-BUS-04-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "P-BUS-05-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 4,
+   "cues": [
+    "otp-request",
+    "threat"
+   ]
+  },
+  {
+   "id": "P-BUS-05-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 4,
+   "cues": [
+    "otp-request",
+    "threat"
+   ]
+  },
+  {
+   "id": "L-BUS-05-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-BUS-05-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "P-BUS-07-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 8,
+   "cues": [
+    "lookalike-sender",
+    "id-document-request",
+    "threat",
+    "suspicious-tld"
+   ]
+  },
+  {
+   "id": "P-BUS-07-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 8,
+   "cues": [
+    "lookalike-sender",
+    "id-document-request",
+    "threat",
+    "suspicious-tld"
+   ]
+  },
+  {
+   "id": "L-BUS-07-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-BUS-07-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "P-BUS-08-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 13,
+   "cues": [
+    "link-mismatch",
+    "lookalike-sender",
+    "lookalike-link",
+    "card-request",
+    "threat"
+   ]
+  },
+  {
+   "id": "P-BUS-08-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 13,
+   "cues": [
+    "link-mismatch",
+    "lookalike-sender",
+    "lookalike-link",
+    "card-request",
+    "threat"
+   ]
+  },
+  {
+   "id": "L-BUS-08-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-BUS-08-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "P-PER-01-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 7,
+   "cues": [
+    "contact-near-miss",
+    "bypass-verification",
+    "transfer-code",
+    "time-pressure"
+   ]
+  },
+  {
+   "id": "P-PER-01-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 7,
+   "cues": [
+    "contact-near-miss",
+    "bypass-verification",
+    "transfer-code",
+    "time-pressure"
+   ]
+  },
+  {
+   "id": "L-PER-01-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-PER-01-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 1,
+   "cues": [
+    "time-pressure"
+   ]
+  },
+  {
+   "id": "P-PER-02-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 13,
+   "cues": [
+    "link-mismatch",
+    "lookalike-link",
+    "card-request",
+    "bypass-verification",
+    "time-pressure",
+    "link-sender-mismatch"
+   ]
+  },
+  {
+   "id": "P-PER-02-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 13,
+   "cues": [
+    "link-mismatch",
+    "lookalike-link",
+    "card-request",
+    "bypass-verification",
+    "time-pressure",
+    "link-sender-mismatch"
+   ]
+  },
+  {
+   "id": "L-PER-02-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-PER-02-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "P-PER-04-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 13,
+   "cues": [
+    "link-mismatch",
+    "lookalike-sender",
+    "card-request",
+    "threat",
+    "time-pressure",
+    "link-sender-mismatch",
+    "lure"
+   ]
+  },
+  {
+   "id": "P-PER-04-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 13,
+   "cues": [
+    "link-mismatch",
+    "lookalike-sender",
+    "card-request",
+    "threat",
+    "time-pressure",
+    "link-sender-mismatch",
+    "lure"
+   ]
+  },
+  {
+   "id": "L-PER-04-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 1,
+   "cues": [
+    "lure"
+   ]
+  },
+  {
+   "id": "L-PER-04-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "P-PER-05-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 15,
+   "cues": [
+    "link-mismatch",
+    "deceptive-subdomain",
+    "lookalike-sender",
+    "card-request",
+    "threat",
+    "time-pressure",
+    "link-sender-mismatch"
+   ]
+  },
+  {
+   "id": "P-PER-05-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 15,
+   "cues": [
+    "link-mismatch",
+    "deceptive-subdomain",
+    "lookalike-sender",
+    "card-request",
+    "threat",
+    "time-pressure",
+    "link-sender-mismatch"
+   ]
+  },
+  {
+   "id": "L-PER-05-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-PER-05-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "P-PER-06-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 9,
+   "cues": [
+    "link-mismatch",
+    "deceptive-subdomain",
+    "credential-request"
+   ]
+  },
+  {
+   "id": "P-PER-06-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 9,
+   "cues": [
+    "link-mismatch",
+    "deceptive-subdomain",
+    "credential-request"
+   ]
+  },
+  {
+   "id": "L-PER-06-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-PER-06-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "P-PER-07-FR",
+   "cls": "P",
+   "risk": "high",
+   "total": 18,
+   "cues": [
+    "link-mismatch",
+    "deceptive-subdomain",
+    "lookalike-sender",
+    "credential-request",
+    "otp-request",
+    "threat",
+    "time-pressure",
+    "link-sender-mismatch"
+   ]
+  },
+  {
+   "id": "P-PER-07-AR",
+   "cls": "P",
+   "risk": "high",
+   "total": 18,
+   "cues": [
+    "link-mismatch",
+    "deceptive-subdomain",
+    "lookalike-sender",
+    "credential-request",
+    "otp-request",
+    "threat",
+    "time-pressure",
+    "link-sender-mismatch"
+   ]
+  },
+  {
+   "id": "L-PER-07-FR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  },
+  {
+   "id": "L-PER-07-AR",
+   "cls": "L",
+   "risk": "low",
+   "total": 0,
+   "cues": []
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "seed": 20261111,
+ "heldout_pairs": [
+  "BUS-02",
+  "BUS-06",
+  "PER-03",
+  "PER-08"
+ ],
+ "rule": "2 PER pairs + 2 BUS pairs sampled by pairId; both twins and both languages stay together"
+}

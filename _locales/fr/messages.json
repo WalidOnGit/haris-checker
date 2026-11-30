@@ -1,0 +1,8 @@
+{
+ "extName": {
+  "message": "Haris Checker"
+ },
+ "extDescription": {
+  "message": "Vérifie l'e-mail ouvert dans Gmail et explique les signes d'arnaque en français, arabe ou darija. Capstone AUI de Walid El Adli."
+ }
+}

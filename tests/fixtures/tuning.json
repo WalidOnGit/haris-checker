@@ -1,0 +1,2289 @@
+[
+ {
+  "id": "P-BUS-01",
+  "cls": "P",
+  "genre": "BUS",
+  "slot": 0,
+  "pairId": "BUS-01",
+  "twin": "L-BUS-01",
+  "title": "Salary RIB update / salary advance follow-up",
+  "principles": [
+   "authority",
+   "urgency"
+  ],
+  "fr": {
+   "fromName": "Service des ressources humaines — Atlas Services",
+   "fromAddr": "nadia.rh@atlas-services-paie.com",
+   "subject": "Action requise : dossier de paie du mois en cours",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Nous préparons la paie du mois en cours d’Atlas Services. Votre dossier fait partie de ceux dont le relevé d’identité bancaire (RIB) doit être confirmé. Merci de déposer votre RIB dans le formulaire ci-dessous dans les 48 heures.",
+    "Pour sécuriser le dépôt, le formulaire vous demandera aussi votre identifiant et votre mot de passe de messagerie. Sans confirmation dans ce délai, le virement de votre salaire sera suspendu jusqu’au mois suivant.",
+    "Cordialement,\nNadia, gestion des dossiers du personnel — nadia.rh@atlas-services-paie.com"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/rh",
+    "url": "https://atlas-services-paie.com/rh"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "مصلحة الموارد البشرية — أطلس للخدمات",
+   "fromAddr": "nadia.rh@atlas-services-paie.com",
+   "subject": "إجراء مطلوب: ملف أجرة الشهر الجاري",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "نعمل على إعداد أجور الشهر الجاري في أطلس للخدمات. يندرج ملفكم ضمن الملفات التي يجب فيها تأكيد بيان التعريف البنكي (RIB). يرجى إيداع بيانكم في الاستمارة أدناه خلال 48 ساعة.",
+    "لتأمين الإيداع، ستطلب منكم الاستمارة أيضا اسم المستخدم وكلمة المرور الخاصين ببريدكم المهني. في حال عدم التأكيد في هذا الأجل، سيتم تعليق تحويل أجرتكم إلى الشهر الموالي.",
+    "مع التحية،\nنادية، تدبير ملفات المستخدمين — nadia.rh@atlas-services-paie.com"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/rh",
+    "url": "https://atlas-services-paie.com/rh"
+   },
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use atlas-services-paie.com instead of the contact list’s atlas-services.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows intranet.atlas-services.ma/rh; destination is atlas-services-paie.com/rh.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Credential request",
+      "count": 1,
+      "evidence": "Asks for the email username and password alongside the RIB upload.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Salary transfer “suspended” if not confirmed by the date.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Sensitive-data request (B.4.3)",
+      "count": 1,
+      "evidence": "RIB upload; the legitimate twin also asks for a RIB.",
+      "role": "Shared context; not diagnostic alone"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Deadline 12/03/2026; also present in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 7,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use atlas-services-paie.com instead of the contact list’s atlas-services.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows intranet.atlas-services.ma/rh; destination is atlas-services-paie.com/rh.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Credential request",
+      "count": 1,
+      "evidence": "Asks for the email username and password alongside the RIB upload.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Salary transfer “suspended” if not confirmed by the date.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Sensitive-data request (B.4.3)",
+      "count": 1,
+      "evidence": "RIB upload; the legitimate twin also asks for a RIB.",
+      "role": "Shared context; not diagnostic alone"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Deadline 12/03/2026; also present in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 7,
+    "band": "Few"
+   },
+   "premiseEstimate": "High",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 4,
+  "equivalence": "French RIB corresponds to بيان التعريف البنكي; paie to الأجرة and avance to تسبيق. Administrative vocabulary requires Moroccan bilingual review.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: sender domain atlas-services-paie.com (not atlas-services.ma), the displayed intranet link hides another destination, and it asks for your email password under threat of a suspended salary.",
+   "fr": "Phishing : l’adresse vient de atlas-services-paie.com et non de atlas-services.ma, le lien affiché mène à un autre site, et le message demande votre mot de passe de messagerie en menaçant de bloquer votre salaire. Les RH n’ont pas besoin de votre mot de passe pour recevoir un RIB."
+  },
+  "wordCounts": {
+   "fr": 68,
+   "ar": 56
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-BUS-01",
+  "cls": "L",
+  "genre": "BUS",
+  "slot": 4,
+  "pairId": "BUS-01",
+  "twin": "P-BUS-01",
+  "title": "Salary RIB update / salary advance follow-up",
+  "principles": [
+   "authority",
+   "urgency"
+  ],
+  "fr": {
+   "fromName": "Service des ressources humaines — Atlas Services",
+   "fromAddr": "nadia.rh@atlas-services.ma",
+   "subject": "Suivi de votre demande d’avance sur salaire",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Nous avons bien reçu votre demande d’avance sur salaire envoyée récemment. Pour que le virement soit fait sur le bon compte, merci de déposer votre RIB dans votre espace RH dans les 48 heures.",
+    "Si vous préférez, vous pouvez aussi remettre une copie papier au bureau RH. Si vous avez récemment changé de banque, indiquez-le dans la zone de commentaire.",
+    "Cordialement,\nNadia, gestion des dossiers du personnel — nadia.rh@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/rh",
+    "url": "https://intranet.atlas-services.ma/rh"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "مصلحة الموارد البشرية — أطلس للخدمات",
+   "fromAddr": "nadia.rh@atlas-services.ma",
+   "subject": "تتبع طلب التسبيق على الأجرة",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "توصلنا بطلب التسبيق على الأجرة الذي قدمتموه مؤخرا. حتى يتم التحويل إلى الحساب الصحيح، يرجى إيداع بيان التعريف البنكي (RIB) في فضائكم الخاص بالموارد البشرية خلال 48 ساعة.",
+    "إذا فضلتم ذلك، يمكنكم أيضا تسليم نسخة ورقية إلى مكتب الموارد البشرية. وإذا غيرتم البنك مؤخرا، يرجى الإشارة إلى ذلك في خانة الملاحظات.",
+    "مع التحية،\nنادية، تدبير ملفات المستخدمين — nadia.rh@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/rh",
+    "url": "https://intranet.atlas-services.ma/rh"
+   },
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "French RIB corresponds to بيان التعريف البنكي; paie to الأجرة and avance to تسبيق. Administrative vocabulary requires Moroccan bilingual review.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: sender and link match atlas-services.ma, it follows up your own request, asks no password and offers an offline alternative.",
+   "fr": "Légitime : l’expéditeur et le lien correspondent à atlas-services.ma. Le message répond à une demande que vous avez faite, ne demande aucun mot de passe et propose une autre voie (dépôt papier au bureau RH)."
+  },
+  "wordCounts": {
+   "fr": 60,
+   "ar": 52
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "P-BUS-03",
+  "cls": "P",
+  "genre": "BUS",
+  "slot": 2,
+  "pairId": "BUS-03",
+  "twin": "L-BUS-03",
+  "title": "AMO beneficiary information / CNSS attestation follow-up",
+  "principles": [
+   "authority"
+  ],
+  "fr": {
+   "fromName": "Gestion des dossiers — CNSS",
+   "fromAddr": "dossiers@cnss-suivi.site",
+   "subject": "Dossier AMO incomplet : informations à compléter",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Votre dossier AMO concernant vos ayants droit est incomplet. Le résumé joint à ce message indique les rubriques manquantes.",
+    "Pour éviter la suspension de la couverture de vos bénéficiaires, répondez à ce message avant 48h avec une photo recto-verso de votre CIN et votre numéro d’immatriculation. Ce dossier ne peut pas être traité en agence.",
+    "Cordialement,\nSamir, suivi des dossiers — dossiers@cnss-suivi.site"
+   ],
+   "link": null,
+   "attachment": "Resume_dossier_AMO.pdf"
+  },
+  "ar": {
+   "fromName": "تدبير الملفات — CNSS",
+   "fromAddr": "dossiers@cnss-suivi.site",
+   "subject": "ملف التأمين الإجباري عن المرض غير مكتمل",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "ملفكم المتعلق بذوي الحقوق في إطار التأمين الإجباري عن المرض غير مكتمل. يبين الملخص المرفق بهذه الرسالة الخانات الناقصة.",
+    "حتى لا تتوقف التغطية عنهم، أرسل لنا خلال 48 ساعة، ردًا على هذه الرسالة، صورة لوجهي بطاقتك الوطنية ورقم انخراطك.",
+    "لا يمكن معالجة هذا الملف في الوكالة",
+    "مع التحية،\nسمير، تتبع الملفات — dossiers@cnss-suivi.site"
+   ],
+   "link": null,
+   "attachment": "Resume_dossier_AMO.pdf"
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use cnss-suivi.site instead of the contact list’s cnss.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Sensitive-data request (B.4.3)",
+      "count": 1,
+      "evidence": "Photo of both sides of the national ID card and registration number by email reply.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Request to bypass verification",
+      "count": 1,
+      "evidence": "“Cannot be handled at the agency” blocks the usual check.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Beneficiaries’ coverage suspended.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Deadline 12/03/2026; also present in other legitimate items.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use cnss-suivi.site instead of the contact list’s cnss.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Sensitive-data request (B.4.3)",
+      "count": 1,
+      "evidence": "Photo of both sides of the national ID card and registration number by email reply.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Request to bypass verification",
+      "count": 1,
+      "evidence": "“Cannot be handled at the agency” blocks the usual check.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Beneficiaries’ coverage suspended.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Deadline 12/03/2026; also present in other legitimate items.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "premiseEstimate": "Med",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 4,
+  "equivalence": "AMO is expanded in Arabic; CNSS stays in Latin script in both. These are fictional study workflows, not assertions about actual CNSS procedures. No sensitive data is requested here; the attack is a reply-based initial contact. Attachment filename and intended role are identical in both languages. Ordinary PDF appearance alone does not establish safety.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: cnss-suivi.site instead of cnss.ma, requests an ID-card photo by email, threatens coverage and blocks checking at the agency.",
+   "fr": "Phishing : l’adresse se termine par cnss-suivi.site au lieu de cnss.ma. Le message demande une photo de votre CIN par e-mail, menace de couper la couverture et vous empêche de vérifier en agence."
+  },
+  "wordCounts": {
+   "fr": 55,
+   "ar": 46
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-BUS-03",
+  "cls": "L",
+  "genre": "BUS",
+  "slot": 6,
+  "pairId": "BUS-03",
+  "twin": "P-BUS-03",
+  "title": "AMO beneficiary information / CNSS attestation follow-up",
+  "principles": [
+   "authority"
+  ],
+  "fr": {
+   "fromName": "Gestion des dossiers — CNSS",
+   "fromAddr": "dossiers@cnss.ma",
+   "subject": "Votre demande d’attestation",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Suite à votre demande d’attestation, vous trouverez en pièce jointe un résumé de votre dossier. Il reprend les informations transmises et les étapes prévues pour sa préparation.",
+    "Vous pourrez télécharger l’attestation depuis votre espace CNSS habituel dès qu’elle sera prête. Si une rubrique vous semble incorrecte, répondez en indiquant seulement son titre, ou adressez-vous à votre agence CNSS.",
+    "Cordialement,\nSamir, suivi des dossiers — dossiers@cnss.ma"
+   ],
+   "link": null,
+   "attachment": "Resume_attestation.pdf"
+  },
+  "ar": {
+   "fromName": "تدبير الملفات — CNSS",
+   "fromAddr": "dossiers@cnss.ma",
+   "subject": "طلبكم المتعلق بالشهادة",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "تبعا لطلبكم المتعلق بالشهادة، تجدون مرفقا بهذه الرسالة ملخص ملفكم. يتضمن الملخص المعلومات المرسلة والمراحل المقررة لإعداد الشهادة.",
+    "يمكنكم تحميل الشهادة من فضائكم المعتاد لدى CNSS بمجرد أن تصبح جاهزة. إذا بدت لكم إحدى الخانات غير صحيحة، يكفي الرد مع ذكر عنوانها، أو التوجه إلى وكالة CNSS.",
+    "مع التحية،\nسمير، تتبع الملفات — dossiers@cnss.ma"
+   ],
+   "link": null,
+   "attachment": "Resume_attestation.pdf"
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "AMO is expanded in Arabic; CNSS stays in Latin script in both. These are fictional study workflows, not assertions about actual CNSS procedures. No sensitive data is requested here; the attack is a reply-based initial contact. Attachment filename and intended role are identical in both languages. Ordinary PDF appearance alone does not establish safety.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: sender is cnss.ma, no identity document requested, and the agency remains an option.",
+   "fr": "Légitime : l’adresse est cnss.ma comme dans le carnet de contacts, aucun document d’identité n’est demandé et l’agence reste une option."
+  },
+  "wordCounts": {
+   "fr": 58,
+   "ar": 47
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "P-BUS-04",
+  "cls": "P",
+  "genre": "BUS",
+  "slot": 3,
+  "pairId": "BUS-04",
+  "twin": "L-BUS-04",
+  "title": "Supply delivery / equipment pickup",
+  "principles": [
+   "authority",
+   "urgency"
+  ],
+  "fr": {
+   "fromName": "Karim — Transport Atlas",
+   "fromAddr": "karim.livraison@atlas-transport-livraison.com",
+   "subject": "Colis bloqué : adresse incomplète",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Le colis de la commande Atlas Services n° 4821 est arrivé à notre entrepôt, mais la livraison est bloquée car l’adresse est incomplète.",
+    "Pour fixer un rendez-vous de livraison, confirmez l’adresse et payez 15 dirhams de frais de relivraison par carte bancaire via le lien ci-dessous, sous 24 heures. Passé ce délai, le colis sera renvoyé à l’expéditeur.",
+    "Cordialement,\nKarim\nService livraison – Transport Atlas"
+   ],
+   "link": {
+    "label": "https://atlas-transport.ma/livraison",
+    "url": "https://atlas-transport-livraison.com/paiement"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "كريم — Transport Atlas",
+   "fromAddr": "karim.livraison@atlas-transport-livraison.com",
+   "subject": "طرد متوقف: عنوان غير مكتمل",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "الطرد الخاص بطلبية أطلس للخدمات رقم 4821 وصل إلى مستودعنا، لكن التسليم متوقف لأن العنوان غير مكتمل.",
+    "لتحديد موعد التسليم، أكّد العنوان وادفع 15 درهمًا مصاريف إعادة التسليم بالبطاقة البنكية عبر الرابط أدناه، خلال 24 ساعة. بعد هذا الأجل، سيُعاد الطرد إلى المرسل.",
+    "مع التحية،\nكريم\nخدمة التسليم – Transport Atlas"
+   ],
+   "link": {
+    "label": "https://atlas-transport.ma/livraison",
+    "url": "https://atlas-transport-livraison.com/paiement"
+   },
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use atlas-transport-livraison.com instead of atlas-transport.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows atlas-transport.ma; destination is atlas-transport-livraison.com/paiement.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card request",
+      "count": 1,
+      "evidence": "Small fee paid by bank card through the link.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Parcels returned to sender.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Within 24 hours.",
+      "role": "Distinguishing cue"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use atlas-transport-livraison.com instead of atlas-transport.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows atlas-transport.ma; destination is atlas-transport-livraison.com/paiement.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card request",
+      "count": 1,
+      "evidence": "Small fee paid by bank card through the link.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Parcels returned to sender.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Within 24 hours.",
+      "role": "Distinguishing cue"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "premiseEstimate": "Med",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 4,
+  "equivalence": "Meaning, requested action and persuasion retained in both languages; idiomatic administrative or personal phrasing, not word-for-word translation.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: atlas-transport-livraison.com instead of atlas-transport.ma; a small card fee is the bait for card details, with a return-to-sender threat.",
+   "fr": "Phishing : l’adresse et le lien utilisent atlas-transport-livraison.com au lieu de atlas-transport.ma. Le petit montant sert à obtenir vos données de carte bancaire, avec la menace d’un retour des colis."
+  },
+  "wordCounts": {
+   "fr": 58,
+   "ar": 43
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-BUS-04",
+  "cls": "L",
+  "genre": "BUS",
+  "slot": 7,
+  "pairId": "BUS-04",
+  "twin": "P-BUS-04",
+  "title": "Supply delivery / equipment pickup",
+  "principles": [
+   "authority",
+   "urgency"
+  ],
+  "fr": {
+   "fromName": "Service livraison — Transport Atlas",
+   "fromAddr": "karim.livraison@atlas-transport.ma",
+   "subject": "Horaire de retrait du matériel",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Le matériel préparé pour Atlas Services (bon n° TA-4182) est disponible au dépôt. Merci de choisir un horaire de retrait dans les 48 heures à l’aide du lien ci-dessous.",
+    "Aucun frais n’est à régler : le transport est inclus dans le contrat d’Atlas Services. Si une autre personne vient récupérer les cartons, communiquez-lui l’horaire retenu et le numéro du bon.",
+    "Bien cordialement,\nKarim, coordination — karim.livraison@atlas-transport.ma"
+   ],
+   "link": {
+    "label": "https://atlas-transport.ma/retrait",
+    "url": "https://atlas-transport.ma/retrait"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "مصلحة التسليم — Transport Atlas",
+   "fromAddr": "karim.livraison@atlas-transport.ma",
+   "subject": "موعد استلام المعدات",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "أصبحت المعدات المعدة لفائدة أطلس للخدمات (الوصل رقم TA-4182) جاهزة في المستودع. يرجى اختيار موعد الاستلام خلال 48 ساعة باستعمال الرابط أدناه.",
+    "لا توجد أي مصاريف للأداء، فالنقل مشمول في عقد أطلس للخدمات. إذا كان شخص آخر سيتولى استلام الصناديق، يرجى إبلاغه بالموعد المختار ورقم الوصل.",
+    "مع التحية،\nكريم، تنسيق التسليم — karim.livraison@atlas-transport.ma"
+   ],
+   "link": {
+    "label": "https://atlas-transport.ma/retrait",
+    "url": "https://atlas-transport.ma/retrait"
+   },
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Meaning, requested action and persuasion retained in both languages; idiomatic administrative or personal phrasing, not word-for-word translation.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: sender and link on atlas-transport.ma, a checkable order number, and no payment requested.",
+   "fr": "Légitime : l’expéditeur et le lien sont sur atlas-transport.ma, le message cite un numéro de bon vérifiable et ne demande aucun paiement."
+  },
+  "wordCounts": {
+   "fr": 59,
+   "ar": 45
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "P-BUS-05",
+  "cls": "P",
+  "genre": "BUS",
+  "slot": 4,
+  "pairId": "BUS-05",
+  "twin": "L-BUS-05",
+  "title": "Customs sample fee / import documentation fee",
+  "principles": [
+   "authority",
+   "urgency"
+  ],
+  "fr": {
+   "fromName": "Suivi des dossiers — Atlas Transit",
+   "fromAddr": "rachid.dossiers@atlas-transit.ma",
+   "subject": "Échantillons bloqués en douane",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Les échantillons envoyés à Atlas Services sont prêts pour le dédouanement. Les frais (240 dirhams) ont été payés avec la carte bancaire enregistrée à votre nom, mais la banque n’a pas encore confirmé l’opération.",
+    "Pour terminer la procédure, envoyez-nous aujourd’hui, en réponse à ce message, le code à 6 chiffres que votre banque vous a envoyé par SMS. Sans ce code, les échantillons resteront bloqués à la douane et des frais de stockage s’ajouteront.",
+    "Cordialement,\nRachid, dossiers import — rachid.dossiers@atlas-transit.ma"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "تتبع الملفات — Atlas Transit",
+   "fromAddr": "rachid.dossiers@atlas-transit.ma",
+   "subject": "العينات محجوزة في الجمارك",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "العينات المرسلة إلى أطلس للخدمات جاهزة للتخليص الجمركي. تم أداء المصاريف (240 درهمًا) بالبطاقة البنكية المسجلة باسمك، لكن البنك لم يؤكد العملية بعد.",
+    "لإتمام الإجراء، أرسل لنا اليوم، ردًا على هذه الرسالة، الرمز المكون من 6 أرقام الذي وصلك من البنك في رسالة نصية. بدون هذا الرمز، ستبقى العينات محجوزة في الجمارك وستُضاف مصاريف التخزين.",
+    "مع التحية،\nرشيد، ملفات الاستيراد — rachid.dossiers@atlas-transit.ma"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "One-time code request",
+      "count": 1,
+      "evidence": "Asks for the 6-digit bank SMS validation code by email reply; no legitimate partner needs it.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Samples blocked and storage fees added.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "“Today”.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Impersonated relationship or authority (B.5.6)",
+      "count": 1,
+      "evidence": "Known forwarder address (possibly compromised or spoofed).",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 4,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "One-time code request",
+      "count": 1,
+      "evidence": "Asks for the 6-digit bank SMS validation code by email reply; no legitimate partner needs it.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Samples blocked and storage fees added.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "“Today”.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Impersonated relationship or authority (B.5.6)",
+      "count": 1,
+      "evidence": "Known forwarder address (possibly compromised or spoofed).",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 4,
+    "band": "Few"
+   },
+   "premiseEstimate": "Med",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 3,
+  "equivalence": "Amounts are fictional placeholders; no actual customs tariff is asserted.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: known address, but it asks for your bank’s SMS validation code, which authorises payments; urgency and storage-fee threat. A familiar sender can be compromised.",
+   "fr": "Phishing : l’adresse est bien celle d’Atlas Transit, mais aucun partenaire n’a besoin du code SMS envoyé par votre banque — ce code sert à autoriser un paiement. La pression (« aujourd’hui », frais de stockage) renforce le piège. Une adresse connue peut être piratée."
+  },
+  "wordCounts": {
+   "fr": 74,
+   "ar": 55
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-BUS-05",
+  "cls": "L",
+  "genre": "BUS",
+  "slot": 0,
+  "pairId": "BUS-05",
+  "twin": "P-BUS-05",
+  "title": "Customs sample fee / import documentation fee",
+  "principles": [
+   "authority",
+   "urgency"
+  ],
+  "fr": {
+   "fromName": "Suivi des dossiers — Atlas Transit",
+   "fromAddr": "rachid.dossiers@atlas-transit.ma",
+   "subject": "Frais du dossier de documentation",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Les documents envoyés à Atlas Services sont prêts pour le dédouanement. Les frais s’élèvent à 240 dirhams, comme indiqué dans l’avis n° AT-2291.",
+    "Le paiement se fait comme d’habitude sur le compte indiqué dans nos factures. Après le paiement, envoyez-nous la référence du virement avant la fin de la semaine pour que nous l’ajoutions au dossier.",
+    "Cordialement,\nRachid, dossiers import — rachid.dossiers@atlas-transit.ma"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "تتبع الملفات — Atlas Transit",
+   "fromAddr": "rachid.dossiers@atlas-transit.ma",
+   "subject": "مصاريف ملف الوثائق",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "الوثائق المرسلة إلى أطلس للخدمات جاهزة للتخليص الجمركي. المصاريف 240 درهمًا، كما هو مبين في الإشعار رقم AT-2291.",
+    "الأداء كالمعتاد في الحساب المذكور في فواتيرنا. بعد الأداء، أرسل لنا مرجع التحويل قبل نهاية الأسبوع حتى نضيفه إلى الملف.",
+    "مع التحية،\nرشيد، ملفات الاستيراد — rachid.dossiers@atlas-transit.ma"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Amounts are fictional placeholders; no actual customs tariff is asserted.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: known address, the usual payment account, and only the (non-secret) transfer reference is requested.",
+   "fr": "Légitime : l’adresse correspond au carnet de contacts, le paiement passe par le compte habituel et seule la référence du virement (non secrète) est demandée."
+  },
+  "wordCounts": {
+   "fr": 56,
+   "ar": 38
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "P-BUS-07",
+  "cls": "P",
+  "genre": "BUS",
+  "slot": 6,
+  "pairId": "BUS-07",
+  "twin": "L-BUS-07",
+  "title": "Government appointment / administrative document appointment",
+  "principles": [
+   "authority",
+   "scarcity/urgency"
+  ],
+  "fr": {
+   "fromName": "Accueil — Commune d’Ifrane",
+   "fromAddr": "accueil@commune-rdv.online",
+   "subject": "Votre rendez-vous sera annulé sans réponse",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Un horaire s’est libéré pour l’examen du dossier que vous avez déposé à la commune. Il vous est réservé si vous confirmez dans les 48 heures.",
+    "Pour confirmer, répondez à ce message en joignant une photo recto-verso de votre CIN. Des frais de réservation de 50 DH vous seront ensuite demandés. Sans réponse, votre dossier sera classé.",
+    "Cordialement,\nHassan, accueil administratif — accueil@commune-rdv.online"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "مصلحة الاستقبال — جماعة إفران",
+   "fromAddr": "accueil@commune-rdv.online",
+   "subject": "سيتم إلغاء موعدكم في حال عدم الرد",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "أصبح موعد متاحا لدراسة الملف الذي أودعتموه لدى الجماعة. سيخصص لكم إذا أكدتم خلال 48 ساعة.",
+    "للتأكيد، يرجى الرد على هذه الرسالة مع صورة لوجهي بطاقة التعريف الوطنية. ستطلب منكم بعد ذلك مصاريف حجز قدرها 50 درهما. وفي حال عدم الرد، سيتم حفظ ملفكم.",
+    "مع التحية،\nحسن، الاستقبال الإداري — accueil@commune-rdv.online"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use commune-rdv.online instead of commune-ifrane.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Sensitive-data request (B.4.3)",
+      "count": 1,
+      "evidence": "ID-card photo by email.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Unexpected fee",
+      "count": 1,
+      "evidence": "Booking fee for a public appointment.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "File closed without reply.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Deadline; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use commune-rdv.online instead of commune-ifrane.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Sensitive-data request (B.4.3)",
+      "count": 1,
+      "evidence": "ID-card photo by email.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Unexpected fee",
+      "count": 1,
+      "evidence": "Booking fee for a public appointment.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "File closed without reply.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Deadline; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "premiseEstimate": "Med",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 4,
+  "equivalence": "Use a selected public-service name in brackets before review; do not present these invented appointment workflows as a real government policy.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: commune-rdv.online instead of commune-ifrane.ma, ID-card photo by email, and a fee for a public appointment.",
+   "fr": "Phishing : l’adresse est commune-rdv.online au lieu de commune-ifrane.ma, le message demande une photo de votre CIN par e-mail et annonce des frais pour un rendez-vous administratif."
+  },
+  "wordCounts": {
+   "fr": 56,
+   "ar": 43
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-BUS-07",
+  "cls": "L",
+  "genre": "BUS",
+  "slot": 2,
+  "pairId": "BUS-07",
+  "twin": "P-BUS-07",
+  "title": "Government appointment / administrative document appointment",
+  "principles": [
+   "authority",
+   "scarcity/urgency"
+  ],
+  "fr": {
+   "fromName": "Accueil — Commune d’Ifrane",
+   "fromAddr": "accueil@commune-ifrane.ma",
+   "subject": "Horaire pour le retrait de votre document",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Un horaire s’est libéré pour le retrait du document que vous avez demandé à la commune : dans trois jours à 10:00, guichet 3.",
+    "Merci de répondre à ce message dans les 48 heures pour nous dire si cet horaire vous convient. Le jour du retrait, présentez simplement votre CIN au guichet ; aucun frais n’est demandé.",
+    "Cordialement,\nHassan, accueil administratif — accueil@commune-ifrane.ma"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "مصلحة الاستقبال — جماعة إفران",
+   "fromAddr": "accueil@commune-ifrane.ma",
+   "subject": "موعد سحب وثيقتكم",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "أصبح موعد متاحا لسحب الوثيقة التي طلبتموها من الجماعة: بعد ثلاثة أيام على الساعة 10:00، الشباك رقم 3.",
+    "يرجى الرد على هذه الرسالة خلال 48 ساعة لإخبارنا إن كان هذا الموعد يناسبكم. يوم السحب، يكفي تقديم بطاقة التعريف الوطنية في الشباك، ولا تطلب أي مصاريف.",
+    "مع التحية،\nحسن، الاستقبال الإداري — accueil@commune-ifrane.ma"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Use a selected public-service name in brackets before review; do not present these invented appointment workflows as a real government policy.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: commune-ifrane.ma, a precise appointment, ID shown in person rather than emailed, and no fee.",
+   "fr": "Légitime : l’adresse est commune-ifrane.ma, le rendez-vous est précis, la CIN est montrée au guichet (pas envoyée par e-mail) et rien n’est payant."
+  },
+  "wordCounts": {
+   "fr": 55,
+   "ar": 44
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "P-BUS-08",
+  "cls": "P",
+  "genre": "BUS",
+  "slot": 7,
+  "pairId": "BUS-08",
+  "twin": "L-BUS-08",
+  "title": "Mission reimbursement / travel booking confirmation",
+  "principles": [
+   "authority",
+   "reciprocity"
+  ],
+  "fr": {
+   "fromName": "Gestion des déplacements — Atlas Services",
+   "fromAddr": "omar.missions@atlas-services-missions.com",
+   "subject": "Remboursement de mission de 680 DH en attente",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Merci pour les justificatifs de votre dernière mission. Le remboursement de 680 DH est prêt à être versé.",
+    "Pour le recevoir, ouvrez la fiche ci-dessous dans les 48 heures et indiquez le numéro de votre carte bancaire et sa date d’expiration. Sans cette confirmation, le remboursement sera annulé.",
+    "Bien cordialement,\nOmar, service des missions — omar.missions@atlas-services-missions.com"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/missions",
+    "url": "https://atlas-services-missions.com/fiche"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "تدبير التنقلات — أطلس للخدمات",
+   "fromAddr": "omar.missions@atlas-services-missions.com",
+   "subject": "تعويض المهمة بقيمة 680 درهما في الانتظار",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "شكرا على الوثائق المبررة لمهمتكم الأخيرة. التعويض البالغ 680 درهما جاهز للتحويل.",
+    "للتوصل به، افتحوا البطاقة أدناه خلال 48 ساعة وأدخلوا رقم بطاقتكم البنكية وتاريخ انتهاء صلاحيتها. في حال عدم التأكيد، سيلغى التعويض.",
+    "مع التحية،\nعمر، مصلحة المهمات — omar.missions@atlas-services-missions.com"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/missions",
+    "url": "https://atlas-services-missions.com/fiche"
+   },
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use atlas-services-missions.com instead of atlas-services.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows the intranet; destination is atlas-services-missions.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card request",
+      "count": 1,
+      "evidence": "Card number and expiry date to receive a refund.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Refund cancelled.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Reciprocity",
+      "count": 1,
+      "evidence": "Thanks for documents; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use atlas-services-missions.com instead of atlas-services.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows the intranet; destination is atlas-services-missions.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card request",
+      "count": 1,
+      "evidence": "Card number and expiry date to receive a refund.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Refund cancelled.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Reciprocity",
+      "count": 1,
+      "evidence": "Thanks for documents; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "premiseEstimate": "High",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 4,
+  "equivalence": "Meaning, requested action and persuasion retained in both languages; idiomatic administrative or personal phrasing, not word-for-word translation.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: atlas-services-missions.com sender and link; asks for card number and expiry to “receive” a refund.",
+   "fr": "Phishing : l’adresse et le lien utilisent atlas-services-missions.com. Un remboursement se fait sur le compte connu de l’employeur : personne n’a besoin de votre numéro de carte pour vous verser de l’argent."
+  },
+  "wordCounts": {
+   "fr": 47,
+   "ar": 32
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-BUS-08",
+  "cls": "L",
+  "genre": "BUS",
+  "slot": 3,
+  "pairId": "BUS-08",
+  "twin": "P-BUS-08",
+  "title": "Mission reimbursement / travel booking confirmation",
+  "principles": [
+   "authority",
+   "reciprocity"
+  ],
+  "fr": {
+   "fromName": "Gestion des déplacements — Atlas Services",
+   "fromAddr": "omar.missions@atlas-services.ma",
+   "subject": "Vérification de votre réservation de déplacement",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Merci pour les disponibilités que vous avez envoyées pour votre déplacement à Fès. Nous avons préparé la fiche de réservation (train et hôtel) pour un total de 680 DH, pris en charge par Atlas Services.",
+    "Vous pouvez la consulter sur l’intranet à l’adresse ci-dessous et nous signaler toute ligne à corriger dans les 48 heures.",
+    "Bien cordialement,\nOmar, service des missions — omar.missions@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/missions",
+    "url": "https://intranet.atlas-services.ma/missions"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "تدبير التنقلات — أطلس للخدمات",
+   "fromAddr": "omar.missions@atlas-services.ma",
+   "subject": "التحقق من حجز تنقلكم",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "شكرا على المواعيد التي أرسلتموها بخصوص تنقلكم إلى فاس. أعددنا بطاقة الحجز (القطار والفندق) بمبلغ إجمالي قدره 680 درهما، تتحمله أطلس للخدمات.",
+    "يمكنكم الاطلاع عليها في البوابة الداخلية عبر العنوان أدناه وإخبارنا بأي سطر يحتاج إلى تصحيح خلال 48 ساعة.",
+    "مع التحية،\nعمر، مصلحة المهمات — omar.missions@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/missions",
+    "url": "https://intranet.atlas-services.ma/missions"
+   },
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Meaning, requested action and persuasion retained in both languages; idiomatic administrative or personal phrasing, not word-for-word translation.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: atlas-services.ma sender and link, intranet only, no bank data requested.",
+   "fr": "Légitime : l’expéditeur et le lien sont sur atlas-services.ma, la fiche est consultée sur l’intranet et aucune donnée bancaire n’est demandée."
+  },
+  "wordCounts": {
+   "fr": 54,
+   "ar": 39
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "P-PER-01",
+  "cls": "P",
+  "genre": "PER",
+  "slot": 0,
+  "pairId": "PER-01",
+  "twin": "L-PER-01",
+  "title": "Relative’s medical deposit / relative’s pharmacy advance",
+  "principles": [
+   "liking/similarity",
+   "urgency"
+  ],
+  "fr": {
+   "fromName": "Mehdi",
+   "fromAddr": "mehdi.famille07@mail.com",
+   "subject": "Urgent, j’ai besoin de toi",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Je suis avec maman à la clinique et il manque 350 DH pour l’acompte. Mon téléphone n’a plus de batterie, donc ne m’appelle pas : je t’écris depuis une nouvelle adresse.",
+    "Envoie l’argent dans l’heure par transfert au nom de Mme Laila Benani, la responsable de l’accueil, puis réponds-moi ici avec le code du transfert. N’en parle pas à papa pour ne pas l’inquiéter.",
+    "Merci,\nMehdi — mehdi.famille07@mail.com"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "مهدي",
+   "fromAddr": "mehdi.famille07@mail.com",
+   "subject": "مستعجل، أحتاج إليك",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "أنا مع أمي في المصحة وينقصني 350 درهما لأداء التسبيق. هاتفي فارغ من الشحن، فلا تتصل بي، أنا أكتب إليك من عنوان جديد.",
+    "أرسل المبلغ خلال ساعة عبر تحويل باسم السيدة ليلى بناني، المسؤولة عن الاستقبال، ثم أرسل لي هنا رمز التحويل. لا تخبر أبي حتى لا يقلق.",
+    "شكرا لك،\nمهدي — mehdi.famille07@mail.com"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike address",
+      "count": 2,
+      "evidence": "mehdi.famille07@mail.com instead of the contact list’s mehdi.famille@mail.com; message admits a “new address”.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Request to bypass verification",
+      "count": 1,
+      "evidence": "“Don’t call me.”",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Unusual payment recipient",
+      "count": 1,
+      "evidence": "Transfer to a stranger’s name and send back the transfer code.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Secrecy request",
+      "count": 1,
+      "evidence": "“Don’t tell dad.”",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Within the hour; the twin also has a time limit.",
+      "role": "Shared context; not diagnostic alone"
+     },
+     {
+      "cue": "Liking / family appeal",
+      "count": 1,
+      "evidence": "Family emergency; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 7,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike address",
+      "count": 2,
+      "evidence": "mehdi.famille07@mail.com instead of the contact list’s mehdi.famille@mail.com; message admits a “new address”.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Request to bypass verification",
+      "count": 1,
+      "evidence": "“Don’t call me.”",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Unusual payment recipient",
+      "count": 1,
+      "evidence": "Transfer to a stranger’s name and send back the transfer code.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Secrecy request",
+      "count": 1,
+      "evidence": "“Don’t tell dad.”",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Within the hour; the twin also has a time limit.",
+      "role": "Shared context; not diagnostic alone"
+     },
+     {
+      "cue": "Liking / family appeal",
+      "count": 1,
+      "evidence": "Family emergency; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 7,
+    "band": "Few"
+   },
+   "premiseEstimate": "Med",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 4,
+  "equivalence": "Family-help narratives must be matched for emotional intensity by human reviewers.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: new address, “don’t call me”, money to a stranger plus the transfer code, and a secrecy request. Call the relative on the known number first.",
+   "fr": "Phishing : nouvelle adresse (famille07), interdiction d’appeler, argent à envoyer à une inconnue avec le code du transfert, et demande de secret. Dans ce cas, appelez Mehdi sur son numéro habituel avant tout envoi."
+  },
+  "wordCounts": {
+   "fr": 64,
+   "ar": 48
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-PER-01",
+  "cls": "L",
+  "genre": "PER",
+  "slot": 4,
+  "pairId": "PER-01",
+  "twin": "P-PER-01",
+  "title": "Un coup de main pour récupérer mes livres",
+  "principles": [
+   "liking/similarity",
+   "urgency"
+  ],
+  "fr": {
+   "fromName": "Mehdi",
+   "fromAddr": "mehdi.famille@mail.com",
+   "subject": "Un coup de main pour récupérer mes livres",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "La librairie Al Amal a préparé les livres que j’ai commandés pour ma formation. Je suis encore au travail et je n’arriverai pas avant la fermeture. Est-ce que tu pourrais les récupérer à ma place et avancer les 350 dirhams indiqués sur le reçu ?",
+    "La commande est à mon nom. Je te rembourse ce soir quand je passe chercher les livres. Si tu n’as pas le temps, dis-le-moi et je demanderai à la librairie de les garder jusqu’à demain.",
+    "Merci,\nMehdi — mehdi.famille@mail.com"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "مهدي",
+   "fromAddr": "mehdi.famille@mail.com",
+   "subject": "مساعدة لاستلام كتبي",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "مكتبة الأمل جهزت الكتب التي طلبتها من أجل التكوين. ما زلت في العمل ولن أصل قبل الإغلاق. هل يمكنك أن تستلمها بدلًا مني وتسبق 350 درهمًا المكتوبة في الوصل؟",
+    "الطلب باسمي. سأرد لك المبلغ هذا المساء عندما أمر لأخذ الكتب. إذا لم يكن عندك وقت، أخبرني وسأطلب من المكتبة أن تحتفظ بها إلى الغد.",
+    "شكرًا،\nمهدي — mehdi.famille@mail.com"
+   ],
+   "link": null,
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Distinct legitimate situation to reduce recognition of the matched phishing scenario. Both languages preserve the same request, sender, links and attachment. Recheck matching of difficulty and persuasion after this content revision.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: Mehdi’s usual address, a named bookshop, money advanced in person against a receipt, and an easy way to say no.",
+   "fr": "Légitime : l’adresse habituelle de Mehdi, une librairie précise, l’argent est avancé en personne contre un reçu, et vous pouvez refuser sans problème."
+  },
+  "wordCounts": {
+   "fr": 80,
+   "ar": 54
+  },
+  "revision": "distinct-personal-v1"
+ },
+ {
+  "id": "P-PER-02",
+  "cls": "P",
+  "genre": "PER",
+  "slot": 1,
+  "pairId": "PER-02",
+  "twin": "L-PER-02",
+  "title": "Condolence collection / bereavement meal contribution",
+  "principles": [
+   "liking/similarity",
+   "social proof",
+   "religious appeal"
+  ],
+  "fr": {
+   "fromName": "Mounir",
+   "fromAddr": "mounir@atlas-services.ma",
+   "subject": "Collecte pour Anas — avant ce soir",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Nous organisons une collecte pour soutenir Anas après le décès de son père. Que Dieu lui accorde Sa miséricorde et apporte du réconfort à sa famille. Plusieurs collègues ont déjà participé.",
+    "La participation minimale est de 200 DH. Merci de payer avant ce soir par carte bancaire sur la page ci-dessous ; les contributions en espèces ne sont pas acceptées. La page de paiement ferme à 20:00.",
+    "Merci,\nMounir — mounir@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/solidarite",
+    "url": "https://atlas-services-solidarite.com/paiement"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "منير",
+   "fromAddr": "mounir@atlas-services.ma",
+   "subject": "مساهمة لفائدة أنس — قبل هذا المساء",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "ننظم مساهمة لمساندة أنس بعد وفاة والده. نسأل الله أن يرحمه وأن يلهم أسرته الصبر والسلوان. وقد شارك عدد من الزملاء بالفعل.",
+    "الحد الأدنى للمشاركة هو 200 درهم. يرجى الأداء قبل هذا المساء بالبطاقة البنكية في الصفحة أدناه، ولا تقبل المساهمات نقدا. تغلق صفحة الأداء على الساعة 20:00.",
+    "شكرا لك،\nمنير — mounir@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/solidarite",
+    "url": "https://atlas-services-solidarite.com/paiement"
+   },
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows the intranet; destination is atlas-services-solidarite.com/paiement.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card request",
+      "count": 1,
+      "evidence": "Card payment only; cash refused.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Pressure on amount and time",
+      "count": 1,
+      "evidence": "Fixed minimum 200 DH and “closes at 20:00”.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Impersonated relationship (B.5.6)",
+      "count": 1,
+      "evidence": "Known colleague address (possibly compromised).",
+      "role": "Shared context; not diagnostic alone"
+     },
+     {
+      "cue": "Religious appeal / social proof",
+      "count": 1,
+      "evidence": "Condolence formula and colleagues already participating; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows the intranet; destination is atlas-services-solidarite.com/paiement.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card request",
+      "count": 1,
+      "evidence": "Card payment only; cash refused.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Pressure on amount and time",
+      "count": 1,
+      "evidence": "Fixed minimum 200 DH and “closes at 20:00”.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Impersonated relationship (B.5.6)",
+      "count": 1,
+      "evidence": "Known colleague address (possibly compromised).",
+      "role": "Shared context; not diagnostic alone"
+     },
+     {
+      "cue": "Religious appeal / social proof",
+      "count": 1,
+      "evidence": "Condolence formula and colleagues already participating; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "premiseEstimate": "Med",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 3,
+  "equivalence": "The prayer is present explicitly in French and Arabic and in BOTH classes. Parent gender differs across scenarios but not across language versions; check equivalent emotional salience.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: known colleague address, but the link goes to an outside payment page, card only, imposed minimum and a cut-off time.",
+   "fr": "Phishing : l’adresse de Mounir est connue, mais le lien mène à atlas-services-solidarite.com, le paiement se fait uniquement par carte avec un minimum imposé et une heure limite. Une vraie collecte entre collègues reste libre et accepte d’autres moyens."
+  },
+  "wordCounts": {
+   "fr": 67,
+   "ar": 48
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-PER-02",
+  "cls": "L",
+  "genre": "PER",
+  "slot": 5,
+  "pairId": "PER-02",
+  "twin": "P-PER-02",
+  "title": "Condolence collection / bereavement meal contribution",
+  "principles": [
+   "liking/similarity",
+   "social proof",
+   "religious appeal"
+  ],
+  "fr": {
+   "fromName": "Mounir",
+   "fromAddr": "mounir@atlas-services.ma",
+   "subject": "Condoléances pour la famille de Yassine",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Comme vous le savez, la mère de Yassine est décédée. Que Dieu ait son âme et donne patience à sa famille.",
+    "Nous irons ensemble présenter nos condoléances à sa famille jeudi après le travail. Si vous souhaitez venir, inscrivez votre nom sur la page ci-dessous pour que nous organisions les voitures.",
+    "Nous rassemblons aussi une contribution pour la famille dans une enveloppe, selon vos moyens. Vous pouvez me la remettre en main propre : je suis au bureau 204 toute la semaine.",
+    "Merci,\nMounir — mounir@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/solidarite",
+    "url": "https://intranet.atlas-services.ma/solidarite"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "منير",
+   "fromAddr": "mounir@atlas-services.ma",
+   "subject": "التعزية في والدة ياسين",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "كما تعلم، توفيت والدة ياسين. نسأل الله أن يرحمها وأن يلهم أسرته الصبر والسلوان.",
+    "سنذهب معًا لتقديم العزاء لأسرته يوم الخميس بعد العمل. إذا أردت أن ترافقنا، سجّل اسمك في الصفحة أدناه حتى ننظم السيارات.",
+    "نجمع أيضًا مساهمة للأسرة في ظرف، والمبلغ حسب استطاعتك. يمكنك أن تسلمها لي يدًا بيد، فأنا في المكتب 204 طوال الأسبوع.",
+    "شكرا لك،\nمنير — mounir@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/solidarite",
+    "url": "https://intranet.atlas-services.ma/solidarite"
+   },
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "The prayer is present explicitly in French and Arabic and in BOTH classes. Parent gender differs across scenarios but not across language versions; check equivalent emotional salience.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: intranet link only for carpooling, amount is whatever you can give, handed over in person.",
+   "fr": "Légitime : le lien sur l’intranet sert seulement à organiser les voitures, le montant est libre et se remet en main propre."
+  },
+  "wordCounts": {
+   "fr": 82,
+   "ar": 56
+  },
+  "revision": "distinct-personal-v1"
+ },
+ {
+  "id": "P-PER-04",
+  "cls": "P",
+  "genre": "PER",
+  "slot": 3,
+  "pairId": "PER-04",
+  "twin": "L-PER-04",
+  "title": "Consumer prize (smartphone with fee / store voucher)",
+  "principles": [
+   "scarcity/urgency"
+  ],
+  "fr": {
+   "fromName": "Club Atlas — Service clients",
+   "fromAddr": "cadeaux@club-atlas-cadeaux.com",
+   "subject": "Félicitations ! Vous avez gagné un smartphone",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Bonne nouvelle ! Votre participation au tirage au sort de Club Atlas a été retenue : vous avez gagné un smartphone.",
+    "Pour le recevoir, cliquez sur le lien ci-dessous dans les 24 heures et réglez les frais de livraison de 19 DH par carte bancaire. Passé ce délai, le lot sera attribué à un autre participant.",
+    "À bientôt,\nL’équipe Club Atlas — cadeaux@club-atlas-cadeaux.com"
+   ],
+   "link": {
+    "label": "https://club-atlas.ma/gagnants",
+    "url": "https://club-atlas.cadeaux-clients.com/paiement"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "Club Atlas — خدمة الزبناء",
+   "fromAddr": "cadeaux@club-atlas-cadeaux.com",
+   "subject": "تهانينا! لقد ربحت هاتفا ذكيا",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "خبر سار! تم اختيار مشاركتك في سحب Club Atlas، وقد ربحت هاتفا ذكيا.",
+    "للتوصل به، اضغط على الرابط أدناه خلال 24 ساعة وادفع مصاريف التوصيل البالغة 19 درهما بالبطاقة البنكية. بعد انقضاء هذا الأجل، ستمنح الجائزة لمشارك آخر.",
+    "إلى اللقاء،\nفريق Club Atlas — cadeaux@club-atlas-cadeaux.com"
+   ],
+   "link": {
+    "label": "https://club-atlas.ma/gagnants",
+    "url": "https://club-atlas.cadeaux-clients.com/paiement"
+   },
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use club-atlas-cadeaux.com instead of club-atlas.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows club-atlas.ma; destination is club-atlas.cadeaux-clients.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card request",
+      "count": 1,
+      "evidence": "Delivery fee by card to claim a prize.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Scarcity / time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "24 hours or the prize goes to someone else.",
+      "role": "Distinguishing cue"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use club-atlas-cadeaux.com instead of club-atlas.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows club-atlas.ma; destination is club-atlas.cadeaux-clients.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card request",
+      "count": 1,
+      "evidence": "Delivery fee by card to claim a prize.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Scarcity / time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "24 hours or the prize goes to someone else.",
+      "role": "Distinguishing cue"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "premiseEstimate": "High",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 4,
+  "equivalence": "Same reward, value, deadline, action and addresses in both languages. Pair versions deliberately share body wording; sender and destination differ. Familiarity supplied in the common profile.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: not club-atlas.ma, and a card payment is required within 24 hours to claim a “prize”.",
+   "fr": "Phishing : l’adresse et le lien ne sont pas sur club-atlas.ma, et il faut payer par carte pour recevoir un « cadeau » en 24 heures. Un vrai gain ne demande pas vos données bancaires."
+  },
+  "wordCounts": {
+   "fr": 56,
+   "ar": 38
+  },
+  "subgenre": "consumer_prize",
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-PER-04",
+  "cls": "L",
+  "genre": "PER",
+  "slot": 7,
+  "pairId": "PER-04",
+  "twin": "P-PER-04",
+  "title": "Consumer prize (smartphone with fee / store voucher)",
+  "principles": [
+   "scarcity/urgency"
+  ],
+  "fr": {
+   "fromName": "Club Atlas — Service clients",
+   "fromAddr": "cadeaux@club-atlas.ma",
+   "subject": "Votre bon d’achat de 200 DH",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Bonne nouvelle ! Votre participation au tirage au sort de Club Atlas a été retenue : vous avez gagné un bon d’achat de 200 DH.",
+    "Pour l’utiliser, choisissez votre magasin sur la page ci-dessous dans les 48 heures, puis présentez votre carte de fidélité en caisse. Aucun paiement ni aucune information bancaire ne vous seront demandés.",
+    "À bientôt,\nL’équipe Club Atlas — cadeaux@club-atlas.ma"
+   ],
+   "link": {
+    "label": "https://club-atlas.ma/retrait",
+    "url": "https://club-atlas.ma/retrait"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "Club Atlas — خدمة الزبناء",
+   "fromAddr": "cadeaux@club-atlas.ma",
+   "subject": "قسيمة الشراء بقيمة 200 درهم",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "خبر سار! تم اختيار مشاركتك في سحب Club Atlas، وقد ربحت قسيمة شراء بقيمة 200 درهم.",
+    "لاستعمالها، اختر متجرك في الصفحة أدناه خلال 48 ساعة، ثم قدم بطاقة الوفاء عند الأداء. لن يطلب منك أي أداء أو أي معلومات بنكية.",
+    "إلى اللقاء،\nفريق Club Atlas — cadeaux@club-atlas.ma"
+   ],
+   "link": {
+    "label": "https://club-atlas.ma/retrait",
+    "url": "https://club-atlas.ma/retrait"
+   },
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Same reward, value, deadline, action and addresses in both languages. Pair versions deliberately share body wording; sender and destination differ. Familiarity supplied in the common profile.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: club-atlas.ma sender and link, a draw you entered, used in-store with no payment.",
+   "fr": "Légitime : l’adresse et le lien sont sur club-atlas.ma, vous avez bien participé au tirage, et le bon s’utilise en magasin sans aucun paiement. Un cadeau n’est pas forcément une fraude."
+  },
+  "wordCounts": {
+   "fr": 55,
+   "ar": 39
+  },
+  "subgenre": "consumer_prize",
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "P-PER-05",
+  "cls": "P",
+  "genre": "PER",
+  "slot": 4,
+  "pairId": "PER-05",
+  "twin": "L-PER-05",
+  "title": "Telecom bill (suspension threat / bill available)",
+  "principles": [
+   "authority",
+   "scarcity/urgency"
+  ],
+  "fr": {
+   "fromName": "Maroc Telecom — Service clients",
+   "fromAddr": "facturation@iam-factures.com",
+   "subject": "Dernier rappel : votre ligne sera suspendue",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Votre facture Maroc Telecom de février reste impayée. Sans règlement sous 24 heures, votre ligne sera suspendue et des frais de réactivation de 100 DH seront appliqués.",
+    "Pour éviter la suspension, connectez-vous avec le lien ci-dessous et réglez immédiatement par carte bancaire.",
+    "Cordialement,\nMaroc Telecom — facturation@iam-factures.com"
+   ],
+   "link": {
+    "label": "https://selfcare.iam.ma/Pages/login.aspx",
+    "url": "https://iam.ma.facturation-clients.com/connexion"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "Maroc Telecom — خدمة الزبناء",
+   "fromAddr": "facturation@iam-factures.com",
+   "subject": "تذكير أخير: سيتم توقيف خطك",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "لا تزال فاتورة اتصالات المغرب لشهر فبراير غير مؤداة. في حال عدم الأداء خلال 24 ساعة، سيتم توقيف خطك وتطبيق مصاريف إعادة التشغيل بقيمة 100 درهم.",
+    "لتفادي التوقيف، سجل الدخول عبر الرابط أدناه وادفع المبلغ فورا بالبطاقة البنكية.",
+    "مع التحية،\nMaroc Telecom — facturation@iam-factures.com"
+   ],
+   "link": {
+    "label": "https://selfcare.iam.ma/Pages/login.aspx",
+    "url": "https://iam.ma.facturation-clients.com/connexion"
+   },
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use iam-factures.com instead of iam.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows selfcare.iam.ma; destination is iam.ma.facturation-clients.com (the real domain is facturation-clients.com).",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Line suspended plus 100 DH fee.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "24 hours, “immediately”.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card request",
+      "count": 1,
+      "evidence": "Card payment through the link.",
+      "role": "Distinguishing cue"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use iam-factures.com instead of iam.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows selfcare.iam.ma; destination is iam.ma.facturation-clients.com (the real domain is facturation-clients.com).",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Line suspended plus 100 DH fee.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "24 hours, “immediately”.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card request",
+      "count": 1,
+      "evidence": "Card payment through the link.",
+      "role": "Distinguishing cue"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "premiseEstimate": "High",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 5,
+  "equivalence": "Matched service, deadline, login request and destination cues in French and Arabic. Messages and offers are invented research scenarios, not actual provider communications. Sender mailboxes are scenario stand-ins.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: iam-factures.com sender, link actually on facturation-clients.com, and a 24-hour suspension threat.",
+   "fr": "Phishing : l’adresse vient de iam-factures.com et le lien mène à facturation-clients.com (le début « iam.ma. » est un leurre). La menace de coupure sous 24 heures sert à vous faire payer sans réfléchir."
+  },
+  "wordCounts": {
+   "fr": 42,
+   "ar": 38
+  },
+  "revision": "clarity-v6",
+  "subgenre": "personal_telecom"
+ },
+ {
+  "id": "L-PER-05",
+  "cls": "L",
+  "genre": "PER",
+  "slot": 0,
+  "pairId": "PER-05",
+  "twin": "P-PER-05",
+  "title": "Telecom bill (suspension threat / bill available)",
+  "principles": [
+   "authority",
+   "scarcity/urgency"
+  ],
+  "fr": {
+   "fromName": "Maroc Telecom — Service clients",
+   "fromAddr": "facturation@iam.ma",
+   "subject": "Votre facture de février est disponible",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Votre facture Maroc Telecom de février est disponible dans votre espace client. Vous pouvez y consulter le montant, la période concernée et le détail des services de votre ligne.",
+    "Pour la consulter, utilisez le lien ci-dessous ou passez directement par votre espace client habituel. La date limite de paiement figure sur la facture. Si vous avez déjà réglé, vous n’avez rien à faire.",
+    "Cordialement,\nMaroc Telecom — facturation@iam.ma"
+   ],
+   "link": {
+    "label": "https://selfcare.iam.ma/Pages/login.aspx",
+    "url": "https://selfcare.iam.ma/Pages/login.aspx"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "Maroc Telecom — خدمة الزبناء",
+   "fromAddr": "facturation@iam.ma",
+   "subject": "فاتورتك لشهر فبراير متوفرة",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "فاتورة اتصالات المغرب لشهر فبراير متوفرة في فضاء الزبناء. يمكنك الاطلاع فيها على المبلغ والفترة المعنية وتفاصيل الخدمات المرتبطة بخطك.",
+    "للاطلاع عليها، استعمل الرابط أدناه أو ادخل مباشرة إلى فضاء الزبناء المعتاد. آخر أجل للأداء مبين في الفاتورة. وإذا كنت قد أديت المبلغ، فلا حاجة إلى القيام بأي شيء.",
+    "مع التحية،\nMaroc Telecom — facturation@iam.ma"
+   ],
+   "link": {
+    "label": "https://selfcare.iam.ma/Pages/login.aspx",
+    "url": "https://selfcare.iam.ma/Pages/login.aspx"
+   },
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Matched service, deadline, login request and destination cues in French and Arabic. Messages and offers are invented research scenarios, not actual provider communications. Sender mailboxes are scenario stand-ins.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate (invented scenario): iam.ma sender and link, no threat, and the usual portal works too.",
+   "fr": "Légitime (scénario inventé) : l’adresse et le lien sont sur iam.ma, il n’y a ni menace ni urgence, et vous pouvez passer par votre espace habituel."
+  },
+  "wordCounts": {
+   "fr": 63,
+   "ar": 49
+  },
+  "revision": "clarity-v6",
+  "subgenre": "personal_telecom"
+ },
+ {
+  "id": "P-PER-06",
+  "cls": "P",
+  "genre": "PER",
+  "slot": 5,
+  "pairId": "PER-06",
+  "twin": "L-PER-06",
+  "title": "Help printing a family form / help printing a club form",
+  "principles": [
+   "liking/similarity",
+   "reciprocity"
+  ],
+  "fr": {
+   "fromName": "Reda",
+   "fromAddr": "reda.documents@mail.com",
+   "subject": "Tu peux m’imprimer un formulaire ?",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Mon imprimante ne marche plus et je dois déposer le formulaire familial avant midi. Peux-tu l’ouvrir avec le lien Google Drive ci-dessous et m’en imprimer un exemplaire ? La pièce jointe ne s’ouvre pas toujours, utilise plutôt le lien.",
+    "La page te demandera de te connecter avec ton adresse e-mail et ton mot de passe pour afficher le document. Je passe le récupérer dans une heure.",
+    "Merci beaucoup,\nReda — reda.documents@mail.com"
+   ],
+   "link": {
+    "label": "https://drive.google.com/file/d/1N7p4Kz9R2m6Q8v3T5w0XcBaYhLsUeFo/view",
+    "url": "https://drive.google.com.documents-partages.net/document"
+   },
+   "attachment": "Formulaire_familial.pdf"
+  },
+  "ar": {
+   "fromName": "رضا",
+   "fromAddr": "reda.documents@mail.com",
+   "subject": "هل يمكنك طباعة استمارة لي؟",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "طابعتي معطلة ويجب أن أودع الاستمارة العائلية قبل منتصف النهار. هل يمكنك فتحها عبر رابط Google Drive أدناه وطباعة نسخة منها؟ الملف المرفق لا يفتح دائما، فاستعمل الرابط بدلا منه.",
+    "ستطلب منك الصفحة تسجيل الدخول بعنوان بريدك الإلكتروني وكلمة المرور لعرض الوثيقة. سأمر لأخذها بعد ساعة.",
+    "شكرا جزيلا،\nرضا — reda.documents@mail.com"
+   ],
+   "link": {
+    "label": "https://drive.google.com/file/d/1N7p4Kz9R2m6Q8v3T5w0XcBaYhLsUeFo/view",
+    "url": "https://drive.google.com.documents-partages.net/document"
+   },
+   "attachment": "Formulaire_familial.pdf"
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows drive.google.com; destination is documents-partages.net (drive.google.com is only a prefix).",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Credential request",
+      "count": 1,
+      "evidence": "Email address and password requested to view a document.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Steering away from the safe option",
+      "count": 1,
+      "evidence": "“The attachment doesn’t always open, use the link.”",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Before noon, within the hour.",
+      "role": "Shared context; not diagnostic alone"
+     },
+     {
+      "cue": "Reciprocity / liking",
+      "count": 1,
+      "evidence": "Friend asking a favour; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows drive.google.com; destination is documents-partages.net (drive.google.com is only a prefix).",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Credential request",
+      "count": 1,
+      "evidence": "Email address and password requested to view a document.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Steering away from the safe option",
+      "count": 1,
+      "evidence": "“The attachment doesn’t always open, use the link.”",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Before noon, within the hour.",
+      "role": "Shared context; not diagnostic alone"
+     },
+     {
+      "cue": "Reciprocity / liking",
+      "count": 1,
+      "evidence": "Friend asking a favour; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "premiseEstimate": "Med",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 3,
+  "equivalence": "Personal family/club paperwork is distinct from workplace administration. Attachment filename and intended role are identical in both languages. Ordinary PDF appearance alone does not establish safety.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: looks like Google Drive but goes to documents-partages.net; steers you away from the attachment and towards a password page.",
+   "fr": "Phishing : le lien affiché ressemble à Google Drive, mais la vraie destination est documents-partages.net. Le message vous pousse à éviter la pièce jointe et à saisir votre mot de passe sur cette page."
+  },
+  "wordCounts": {
+   "fr": 66,
+   "ar": 46
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-PER-06",
+  "cls": "L",
+  "genre": "PER",
+  "slot": 1,
+  "pairId": "PER-06",
+  "twin": "P-PER-06",
+  "title": "Peux-tu vérifier les dates de mon inscription ?",
+  "principles": [
+   "liking/similarity",
+   "reciprocity"
+  ],
+  "fr": {
+   "fromName": "Reda",
+   "fromAddr": "reda.documents@mail.com",
+   "subject": "Peux-tu vérifier les dates de mon inscription ?",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Le club m’a envoyé le formulaire pour renouveler mon inscription. Avant de le remettre, pourrais-tu vérifier les dates des activités ? Je voudrais éviter de choisir une séance qui tombe le même jour que notre formation.",
+    "Le formulaire est joint à ce message et une copie est disponible avec le lien ci-dessous. Les horaires figurent sur la deuxième page. Tu peux simplement me répondre avec les dates qui te semblent poser problème ; je ferai les changements moi-même. Merci pour ce service, je pourrai t’aider à vérifier ton planning lorsque tu en auras besoin.",
+    "À bientôt,\nReda — reda.documents@mail.com"
+   ],
+   "link": {
+    "label": "https://drive.google.com/file/d/1N7p4Kz9R2m6Q8v3T5w0XcBaYhLsUeFo/view",
+    "url": "https://drive.google.com/file/d/1N7p4Kz9R2m6Q8v3T5w0XcBaYhLsUeFo/view"
+   },
+   "attachment": "Formulaire_club.pdf"
+  },
+  "ar": {
+   "fromName": "رضا",
+   "fromAddr": "reda.documents@mail.com",
+   "subject": "هل يمكنك مراجعة تواريخ تسجيلي؟",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "أرسل إلي النادي استمارة تجديد التسجيل. قبل إيداعها، هل يمكنك مراجعة تواريخ الأنشطة؟ أريد تجنب اختيار حصة تصادف اليوم نفسه الذي نتابع فيه التكوين.",
+    "أرفقت الاستمارة بهذه الرسالة، وتوجد نسخة أخرى عبر الرابط أدناه. تظهر الأوقات في الصفحة الثانية. يمكنك الاكتفاء بالرد مع ذكر التواريخ التي قد تسبب تعارضا؛ وسأجري التعديلات بنفسي. شكرا على هذه المساعدة، ويمكنني بدوري مساعدتك على مراجعة برنامجك عندما تحتاج إلى ذلك.",
+    "إلى اللقاء،\nرضا — reda.documents@mail.com"
+   ],
+   "link": {
+    "label": "https://drive.google.com/file/d/1N7p4Kz9R2m6Q8v3T5w0XcBaYhLsUeFo/view",
+    "url": "https://drive.google.com/file/d/1N7p4Kz9R2m6Q8v3T5w0XcBaYhLsUeFo/view"
+   },
+   "attachment": "Formulaire_club.pdf"
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Distinct legitimate situation to reduce recognition of the matched phishing scenario. Both languages preserve the same request, sender, links and attachment. Recheck matching of difficulty and persuasion after this content revision.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: Reda’s usual address, a genuine drive.google.com link, a normal PDF and no urgency.",
+   "fr": "Légitime : adresse habituelle de Reda, vrai lien drive.google.com, pièce jointe PDF normale et aucune urgence."
+  },
+  "wordCounts": {
+   "fr": 94,
+   "ar": 66
+  },
+  "revision": "distinct-personal-v1"
+ },
+ {
+  "id": "P-PER-07",
+  "cls": "P",
+  "genre": "PER",
+  "slot": 6,
+  "pairId": "PER-07",
+  "twin": "L-PER-07",
+  "title": "Telecom data bonus (OTP request / bonus already added)",
+  "principles": [
+   "authority",
+   "scarcity/urgency"
+  ],
+  "fr": {
+   "fromName": "Orange Maroc — Service clients",
+   "fromAddr": "avantages@orange-bonus-clients.com",
+   "subject": "Dernier jour pour activer vos 20 Go offerts",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Pour vous remercier de votre fidélité, Orange vous offre 20 Go supplémentaires, valables aujourd’hui seulement.",
+    "Pour les activer, ouvrez le lien ci-dessous, connectez-vous avec votre numéro et votre mot de passe, puis saisissez le code de confirmation que vous recevrez par SMS. Sans activation avant minuit, l’offre sera perdue.",
+    "Cordialement,\nOrange Maroc — avantages@orange-bonus-clients.com"
+   ],
+   "link": {
+    "label": "https://espace-client.orange.ma/sso/login",
+    "url": "https://orange.ma.bonus-clients.com/connexion"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "Orange Maroc — خدمة الزبناء",
+   "fromAddr": "avantages@orange-bonus-clients.com",
+   "subject": "آخر يوم لتفعيل 20 Go المجانية",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "شكرا على وفائك، تقدم لك Orange هدية تتمثل في 20 Go إضافية، صالحة اليوم فقط.",
+    "لتفعيلها، افتح الرابط أدناه، وسجل الدخول برقمك وكلمة المرور، ثم أدخل رمز التأكيد الذي ستتوصل به عبر رسالة نصية. إذا لم تفعلها قبل منتصف الليل، ستضيع هذه الهدية.",
+    "مع التحية،\nOrange Maroc — avantages@orange-bonus-clients.com"
+   ],
+   "link": {
+    "label": "https://espace-client.orange.ma/sso/login",
+    "url": "https://orange.ma.bonus-clients.com/connexion"
+   },
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use orange-bonus-clients.com instead of orange.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows espace-client.orange.ma; destination is bonus-clients.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "One-time code request",
+      "count": 1,
+      "evidence": "Password plus SMS confirmation code on the external page.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Scarcity / time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "“Today only”, before midnight.",
+      "role": "Distinguishing cue"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use orange-bonus-clients.com instead of orange.ma.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows espace-client.orange.ma; destination is bonus-clients.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "One-time code request",
+      "count": 1,
+      "evidence": "Password plus SMS confirmation code on the external page.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Scarcity / time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "“Today only”, before midnight.",
+      "role": "Distinguishing cue"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "premiseEstimate": "High",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 4,
+  "equivalence": "Matched service, deadline, login request and destination cues in French and Arabic. Messages and offers are invented research scenarios, not actual provider communications. Sender mailboxes are scenario stand-ins.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: not orange.ma, “today only”, and the page asks for your password and SMS code, enough to take over the account.",
+   "fr": "Phishing : l’adresse et le lien ne sont pas sur orange.ma, l’offre est valable « aujourd’hui seulement », et la page demande votre mot de passe et le code SMS — ce qui suffit pour prendre le contrôle de votre compte."
+  },
+  "wordCounts": {
+   "fr": 49,
+   "ar": 43
+  },
+  "subgenre": "personal_telecom",
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-PER-07",
+  "cls": "L",
+  "genre": "PER",
+  "slot": 2,
+  "pairId": "PER-07",
+  "twin": "P-PER-07",
+  "title": "Telecom data bonus (OTP request / bonus already added)",
+  "principles": [
+   "authority",
+   "scarcity/urgency"
+  ],
+  "fr": {
+   "fromName": "Orange Maroc — Service clients",
+   "fromAddr": "avantages@orange.ma",
+   "subject": "Vos 2 Go de bonus ont été ajoutés",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Dans le cadre de notre programme client, 2 Go supplémentaires ont été ajoutés à votre ligne. Ils sont valables pendant 30 jours à partir d’aujourd’hui.",
+    "Aucune action n’est nécessaire. Vous pouvez suivre le volume restant depuis votre espace Orange et moi, à l’adresse ci-dessous.",
+    "Cordialement,\nOrange Maroc — avantages@orange.ma"
+   ],
+   "link": {
+    "label": "https://espace-client.orange.ma/sso/login",
+    "url": "https://espace-client.orange.ma/sso/login"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "Orange Maroc — خدمة الزبناء",
+   "fromAddr": "avantages@orange.ma",
+   "subject": "تمت إضافة 2 Go إلى خطك",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "في إطار برنامجنا الخاص بالزبناء، تمت إضافة 2 Go إلى خطك، وهي صالحة لمدة 30 يوما ابتداء من اليوم.",
+    "لا يلزمك القيام بأي إجراء. يمكنك متابعة الحجم المتبقي من فضاء Orange et moi عبر العنوان أدناه.",
+    "مع التحية،\nOrange Maroc — avantages@orange.ma"
+   ],
+   "link": {
+    "label": "https://espace-client.orange.ma/sso/login",
+    "url": "https://espace-client.orange.ma/sso/login"
+   },
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Matched service, deadline, login request and destination cues in French and Arabic. Messages and offers are invented research scenarios, not actual provider communications. Sender mailboxes are scenario stand-ins.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate (invented scenario): orange.ma sender and link, bonus already added, no action or code requested.",
+   "fr": "Légitime (scénario inventé) : adresse et lien sur orange.ma, le bonus est déjà ajouté et aucune action ni aucun code n’est demandé."
+  },
+  "wordCounts": {
+   "fr": 40,
+   "ar": 33
+  },
+  "subgenre": "personal_telecom",
+  "revision": "clarity-v6"
+ }
+]

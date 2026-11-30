@@ -1,0 +1,8 @@
+{
+ "extName": {
+  "message": "Haris Checker"
+ },
+ "extDescription": {
+  "message": "Checks the email open in Gmail and explains scam signs in French, Arabic or Darija. AUI capstone project by Walid El Adli."
+ }
+}

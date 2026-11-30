@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Haris Checker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <img src="icons/icon128.png" alt="" width="26" height="26" /><span
+        class="brand"
+        ><b>Haris</b> Checker</span
+      >
+      <div class="seg" role="group" aria-label="Langue">
+        <button data-lang="auto" type="button">Auto</button
+        ><button data-lang="fr" type="button">FR</button
+        ><button data-lang="ar" type="button">ع</button>
+      </div>
+    </header>
+    <main id="app" aria-live="polite"></main>
+    <footer class="foot" id="foot">
+      <a id="demoLink" href="#" class="demo">Démo</a>
+    </footer>
+    <script src="src/config.js"></script>
+    <script src="src/darija-lexicon.js"></script>
+    <script src="src/darija.js"></script>
+    <script src="src/engine.js"></script>
+    <script src="src/i18n.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+ "extName": {
+  "message": "Haris Checker"
+ },
+ "extDescription": {
+  "message": "يفحص الرسالة المفتوحة في Gmail ويشرح علامات النصب بالفرنسية أو العربية أو الدارجة. مشروع Capstone من إنجاز Walid El Adli (AUI)."
+ }
+}

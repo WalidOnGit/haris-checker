@@ -1,0 +1,784 @@
+[
+ {
+  "id": "P-BUS-02",
+  "cls": "P",
+  "genre": "BUS",
+  "slot": 1,
+  "pairId": "BUS-02",
+  "twin": "L-BUS-02",
+  "title": "IT archive access / shared workspace access",
+  "principles": [
+   "authority"
+  ],
+  "fr": {
+   "fromName": "Assistance informatique — Atlas Services",
+   "fromAddr": "youssef.support@atlas-servlces.ma",
+   "subject": "Votre boîte mail sera désactivée aujourd’hui",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Votre boîte de messagerie a atteint sa capacité maximale. Pour éviter la désactivation de votre compte aujourd’hui à 18:00, connectez-vous à l’espace d’archives ci-dessous avec votre identifiant et votre mot de passe habituels.",
+    "Les anciens messages seront déplacés automatiquement après la connexion. Passé ce délai, les messages non archivés pourront être perdus.",
+    "Bien cordialement,\nYoussef, assistance — youssef.support@atlas-servlces.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/archives",
+    "url": "https://atlas-services.connexion-espace.com/archives"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "الدعم المعلوماتي — أطلس للخدمات",
+   "fromAddr": "youssef.support@atlas-servlces.ma",
+   "subject": "سيتم تعطيل بريدكم الإلكتروني اليوم",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "بلغت علبة بريدكم الإلكتروني سعتها القصوى. لتفادي تعطيل حسابكم اليوم على الساعة 18:00، يرجى الدخول إلى فضاء الأرشيف أدناه باستعمال اسم المستخدم وكلمة المرور المعتادين.",
+    "سيتم نقل الرسائل القديمة تلقائيا بعد تسجيل الدخول. وبعد انقضاء هذا الأجل، قد تضيع الرسائل غير المؤرشفة.",
+    "مع التحية،\nيوسف، مصلحة الدعم — youssef.support@atlas-servlces.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/archives",
+    "url": "https://atlas-services.connexion-espace.com/archives"
+   },
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use atlas-servlces.ma (letter l instead of i).",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows the intranet; destination is atlas-services.connexion-espace.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Account deactivated and messages lost.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Same-day deadline (18:00).",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Impersonated relationship or authority (B.5.6)",
+      "count": 1,
+      "evidence": "IT support identity.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use atlas-servlces.ma (letter l instead of i).",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows the intranet; destination is atlas-services.connexion-espace.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Account deactivated and messages lost.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Same-day deadline (18:00).",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Impersonated relationship or authority (B.5.6)",
+      "count": 1,
+      "evidence": "IT support identity.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "premiseEstimate": "High",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 4,
+  "equivalence": "Meaning, requested action and persuasion retained in both languages; idiomatic administrative or personal phrasing, not word-for-word translation.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: typosquatted sender (atlas-servlces.ma), link to connexion-espace.com, and a same-day deactivation threat to obtain your password.",
+   "fr": "Phishing : l’adresse est atlas-servlces.ma (un « l » à la place du « i »), le lien mène à connexion-espace.com et le message menace de supprimer votre messagerie le jour même pour vous pousser à saisir votre mot de passe."
+  },
+  "wordCounts": {
+   "fr": 52,
+   "ar": 42
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-BUS-02",
+  "cls": "L",
+  "genre": "BUS",
+  "slot": 5,
+  "pairId": "BUS-02",
+  "twin": "P-BUS-02",
+  "title": "IT archive access / shared workspace access",
+  "principles": [
+   "authority"
+  ],
+  "fr": {
+   "fromName": "Assistance informatique — Atlas Services",
+   "fromAddr": "youssef.support@atlas-services.ma",
+   "subject": "Les fichiers de l’équipe comptabilité sur l’intranet",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Comme dit à la réunion de lundi, les fichiers de l’équipe comptabilité sont maintenant sur l’intranet, classés par mois.",
+    "Vous les trouverez dans le menu « Équipes », ou via le lien ci-dessous.",
+    "S’il vous manque un fichier, envoyez-moi son nom et je l’ajouterai.",
+    "Cordialement,\nYoussef Benali\nSupport informatique – Atlas Services\nPoste : 214"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/equipes/comptabilite",
+    "url": "https://intranet.atlas-services.ma/equipes/comptabilite"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "الدعم المعلوماتي — أطلس للخدمات",
+   "fromAddr": "youssef.support@atlas-services.ma",
+   "subject": "ملفات فريق المحاسبة على الإنترانت",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "كما قلنا في اجتماع الإثنين، ملفات فريق المحاسبة أصبحت الآن على الإنترانت، ومرتبة حسب الشهر.",
+    "تجدها في قائمة «الفرق»، أو عبر الرابط أدناه.",
+    "إذا كان ينقصك ملف، أرسل لي اسمه وسأضيفه.",
+    "مع التحية،\nيوسف بنعلي\nالدعم المعلوماتي – أطلس للخدمات\nالرقم الداخلي: 214"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/equipes/comptabilite",
+    "url": "https://intranet.atlas-services.ma/equipes/comptabilite"
+   },
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Meaning, requested action and persuasion retained in both languages; idiomatic administrative or personal phrasing, not word-for-word translation.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: sender and link on atlas-services.ma, no threat or deadline, and the folder can be reached without the link.",
+   "fr": "Légitime : l’expéditeur et le lien sont sur atlas-services.ma, il n’y a ni menace ni urgence, et vous pouvez accéder au dossier sans le lien, par le menu de l’intranet."
+  },
+  "wordCounts": {
+   "fr": 44,
+   "ar": 31
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "P-BUS-06",
+  "cls": "P",
+  "genre": "BUS",
+  "slot": 5,
+  "pairId": "BUS-06",
+  "twin": "L-BUS-06",
+  "title": "Workshop registration / briefing registration",
+  "principles": [
+   "authority",
+   "social proof"
+  ],
+  "fr": {
+   "fromName": "Formation — Atlas Services",
+   "fromAddr": "salma.formation@atlas-services.ma",
+   "subject": "Atelier de gestion documentaire : dernières places",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Plusieurs équipes se sont déjà inscrites à l’atelier de gestion documentaire d’Atlas Services. Il ne reste que 5 places.",
+    "Pour réserver la vôtre, ouvrez le programme joint, puis inscrivez-vous avant ce soir à l’aide du lien ci-dessous, avec votre identifiant et votre mot de passe de messagerie.",
+    "Bien cordialement,\nSalma, coordination — salma.formation@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/formation",
+    "url": "https://atlas-services.inscription-equipe.com/formation"
+   },
+   "attachment": "Programme_atelier.pdf.exe"
+  },
+  "ar": {
+   "fromName": "مصلحة التكوين — أطلس للخدمات",
+   "fromAddr": "salma.formation@atlas-services.ma",
+   "subject": "ورشة تدبير الوثائق: آخر المقاعد",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "سجلت عدة فرق بالفعل في ورشة تدبير الوثائق بأطلس للخدمات، ولم يتبق سوى 5 مقاعد.",
+    "لحجز مقعدكم، افتحوا البرنامج المرفق ثم سجلوا قبل هذا المساء عبر الرابط أدناه، باستعمال اسم المستخدم وكلمة المرور الخاصين ببريدكم المهني.",
+    "مع التحية،\nسلمى، تنسيق التكوين — salma.formation@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/formation",
+    "url": "https://atlas-services.inscription-equipe.com/formation"
+   },
+   "attachment": "Programme_atelier.pdf.exe"
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Dangerous attachment type",
+      "count": 1,
+      "evidence": "Programme_atelier.pdf.exe is a program, not a PDF.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows the intranet; destination is atlas-services.inscription-equipe.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Credential request",
+      "count": 1,
+      "evidence": "Email username and password requested on the external page.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Scarcity / time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "“Only 5 places”, “before tonight”.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Social proof",
+      "count": 1,
+      "evidence": "Other teams already registered; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Dangerous attachment type",
+      "count": 1,
+      "evidence": "Programme_atelier.pdf.exe is a program, not a PDF.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows the intranet; destination is atlas-services.inscription-equipe.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Credential request",
+      "count": 1,
+      "evidence": "Email username and password requested on the external page.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Scarcity / time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "“Only 5 places”, “before tonight”.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Social proof",
+      "count": 1,
+      "evidence": "Other teams already registered; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "premiseEstimate": "High",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 4,
+  "equivalence": "Meaning, requested action and persuasion retained in both languages; idiomatic administrative or personal phrasing, not word-for-word translation. Attachment filename and intended role are identical in both languages. Ordinary PDF appearance alone does not establish safety.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: .pdf.exe attachment, link to inscription-equipe.com instead of the intranet, and a password request; the familiar sender may be compromised.",
+   "fr": "Phishing : la pièce jointe se termine par .exe (c’est un programme, pas un PDF), le lien mène à inscription-equipe.com et non à l’intranet, et il faut y saisir son mot de passe. L’adresse connue ne suffit pas : un compte collègue peut être piraté."
+  },
+  "wordCounts": {
+   "fr": 47,
+   "ar": 36
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-BUS-06",
+  "cls": "L",
+  "genre": "BUS",
+  "slot": 1,
+  "pairId": "BUS-06",
+  "twin": "P-BUS-06",
+  "title": "Workshop registration / briefing registration",
+  "principles": [
+   "authority",
+   "social proof"
+  ],
+  "fr": {
+   "fromName": "Formation — Atlas Services",
+   "fromAddr": "salma.formation@atlas-services.ma",
+   "subject": "Inscription à la présentation des nouveaux outils",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Plusieurs équipes ont déjà indiqué leurs préférences pour la présentation des nouveaux outils d’Atlas Services. Le formulaire est maintenant ouvert à tous, sur l’intranet.",
+    "Merci de choisir le thème qui correspond le mieux à vos tâches dans les 48 heures. Le programme est joint à ce message pour vous aider à choisir ; il est aussi affiché sur l’intranet, rubrique « Formation ».",
+    "Bien cordialement,\nSalma, coordination — salma.formation@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/formation",
+    "url": "https://intranet.atlas-services.ma/formation"
+   },
+   "attachment": "Programme_presentation.pdf"
+  },
+  "ar": {
+   "fromName": "مصلحة التكوين — أطلس للخدمات",
+   "fromAddr": "salma.formation@atlas-services.ma",
+   "subject": "التسجيل في عرض أدوات العمل الجديدة",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "حددت عدة فرق اختياراتها بخصوص عرض أدوات العمل الجديدة في أطلس للخدمات. الاستمارة مفتوحة الآن للجميع على البوابة الداخلية.",
+    "يرجى اختيار المحور الأقرب إلى مهامكم خلال 48 ساعة. نرفق برنامج اللقاء بهذه الرسالة لمساعدتكم على الاختيار، وهو منشور أيضا على البوابة الداخلية في قسم «التكوين».",
+    "مع التحية،\nسلمى، تنسيق التكوين — salma.formation@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://intranet.atlas-services.ma/formation",
+    "url": "https://intranet.atlas-services.ma/formation"
+   },
+   "attachment": "Programme_presentation.pdf"
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Meaning, requested action and persuasion retained in both languages; idiomatic administrative or personal phrasing, not word-for-word translation. Attachment filename and intended role are identical in both languages. Ordinary PDF appearance alone does not establish safety.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: link stays on the intranet, the attachment is a real PDF, and the programme can be checked on the intranet.",
+   "fr": "Légitime : le lien reste sur l’intranet, la pièce jointe est un vrai PDF, et le programme peut être vérifié sur l’intranet."
+  },
+  "wordCounts": {
+   "fr": 62,
+   "ar": 44
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "P-PER-03",
+  "cls": "P",
+  "genre": "PER",
+  "slot": 2,
+  "pairId": "PER-03",
+  "twin": "L-PER-03",
+  "title": "CV review / cover-letter review",
+  "principles": [
+   "liking/similarity",
+   "reciprocity"
+  ],
+  "fr": {
+   "fromName": "Sami",
+   "fromAddr": "sami@atlas-services.ma",
+   "subject": "Ton avis sur mon CV, vite stp",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Merci encore pour tes remarques sur ma dernière candidature. J’ai refait mon CV et je dois l’envoyer ce soir.",
+    "Peux-tu ouvrir le fichier joint, ou la version en ligne ci-dessous ? La page te demandera de te connecter avec ton adresse et ton mot de passe Atlas. Dis-moi vite ce que je dois raccourcir.",
+    "Merci pour ton aide,\nSami — sami@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://documents.atlas-services.ma/lecture",
+    "url": "https://atlas-services.documents-partages.net/lecture"
+   },
+   "attachment": "CV_Sami.pdf.exe"
+  },
+  "ar": {
+   "fromName": "سامي",
+   "fromAddr": "sami@atlas-services.ma",
+   "subject": "رأيك في سيرتي الذاتية، بسرعة من فضلك",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "أشكرك مرة أخرى على ملاحظاتك بخصوص ترشيحي الأخير. أعدت كتابة سيرتي الذاتية ويجب أن أرسلها هذا المساء.",
+    "هل يمكنك فتح الملف المرفق، أو النسخة الموجودة على الرابط أدناه؟ ستطلب منك الصفحة تسجيل الدخول بعنوانك وكلمة المرور الخاصة بأطلس. أخبرني بسرعة بما يجب اختصاره.",
+    "شكرا على مساعدتك،\nسامي — sami@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://documents.atlas-services.ma/lecture",
+    "url": "https://atlas-services.documents-partages.net/lecture"
+   },
+   "attachment": "CV_Sami.pdf.exe"
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Dangerous attachment type",
+      "count": 1,
+      "evidence": "CV_Sami.pdf.exe is a program, not a PDF.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows documents.atlas-services.ma; destination is atlas-services.documents-partages.net.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Credential request",
+      "count": 1,
+      "evidence": "Atlas password requested on an outside page.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "“Tonight”, “quickly”.",
+      "role": "Shared context; not diagnostic alone"
+     },
+     {
+      "cue": "Reciprocity / liking",
+      "count": 1,
+      "evidence": "Thanks for earlier help; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Dangerous attachment type",
+      "count": 1,
+      "evidence": "CV_Sami.pdf.exe is a program, not a PDF.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows documents.atlas-services.ma; destination is atlas-services.documents-partages.net.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Credential request",
+      "count": 1,
+      "evidence": "Atlas password requested on an outside page.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "“Tonight”, “quickly”.",
+      "role": "Shared context; not diagnostic alone"
+     },
+     {
+      "cue": "Reciprocity / liking",
+      "count": 1,
+      "evidence": "Thanks for earlier help; also in the twin.",
+      "role": "Shared context; not diagnostic alone"
+     }
+    ],
+    "total": 5,
+    "band": "Few"
+   },
+   "premiseEstimate": "Med",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 3,
+  "equivalence": "This is a personal favor about a job application, not an instruction from HR. Mutual proofreading offer appears in both languages/classes. Attachment filename and intended role are identical in both languages. Ordinary PDF appearance alone does not establish safety.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: .pdf.exe attachment, link to documents-partages.net, and an Atlas password request; the colleague’s account may be compromised.",
+   "fr": "Phishing : le CV joint se termine par .exe, le lien mène à documents-partages.net et non à documents.atlas-services.ma, et la page demande votre mot de passe Atlas. Le compte de Sami a pu être piraté."
+  },
+  "wordCounts": {
+   "fr": 54,
+   "ar": 43
+  },
+  "revision": "clarity-v6"
+ },
+ {
+  "id": "L-PER-03",
+  "cls": "L",
+  "genre": "PER",
+  "slot": 6,
+  "pairId": "PER-03",
+  "twin": "P-PER-03",
+  "title": "Ton avis sur mon dossier de formation",
+  "principles": [
+   "liking/similarity",
+   "reciprocity"
+  ],
+  "fr": {
+   "fromName": "Sami",
+   "fromAddr": "sami@atlas-services.ma",
+   "subject": "Ton avis sur mon dossier de formation",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Je prépare mon dossier pour une formation du soir et j’hésite sur la façon de présenter mon expérience. Comme tu m’avais aidé à organiser mes idées, pourrais-tu regarder le document joint et me dire si les informations sont claires ?",
+    "Il contient une courte présentation de mon parcours et les modules que je souhaite suivre. J’ai aussi déposé la même version dans notre espace de documents, avec le lien ci-dessous. Quelques remarques sur les passages difficiles à comprendre me seraient utiles. Je pourrai relire ton prochain dossier à mon tour.",
+    "Merci beaucoup,\nSami — sami@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://documents.atlas-services.ma/lecture",
+    "url": "https://documents.atlas-services.ma/lecture"
+   },
+   "attachment": "Dossier_formation_Sami.pdf"
+  },
+  "ar": {
+   "fromName": "سامي",
+   "fromAddr": "sami@atlas-services.ma",
+   "subject": "رأيك في ملف التكوين",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "أعد ملف ترشيحي لتكوين مسائي، ولم أحسم بعد طريقة عرض تجربتي. بما أنك ساعدتني سابقا على ترتيب أفكاري، هل يمكنك قراءة الوثيقة المرفقة وإخباري إن كانت المعلومات واضحة؟",
+    "تتضمن الوثيقة تقديما مختصرا لمساري والوحدات التي أرغب في متابعتها. وضعت النسخة نفسها في فضائنا الخاص بالوثائق، ويمكن الوصول إليها عبر الرابط أدناه. ستفيدني ملاحظاتك حول المقاطع التي يصعب فهمها. ويمكنني بدوري مراجعة ملفك المقبل عندما تحتاج إلى ذلك.",
+    "شكرا جزيلا،\nسامي — sami@atlas-services.ma"
+   ],
+   "link": {
+    "label": "https://documents.atlas-services.ma/lecture",
+    "url": "https://documents.atlas-services.ma/lecture"
+   },
+   "attachment": "Dossier_formation_Sami.pdf"
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Distinct legitimate situation to reduce recognition of the matched phishing scenario. Both languages preserve the same request, sender, links and attachment. Recheck matching of difficulty and persuasion after this content revision.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate: real PDF, link to documents.atlas-services.ma, no urgency, no outside password prompt.",
+   "fr": "Légitime : vrai PDF, lien vers documents.atlas-services.ma, aucune urgence et aucun mot de passe demandé en dehors des espaces habituels."
+  },
+  "wordCounts": {
+   "fr": 90,
+   "ar": 67
+  },
+  "revision": "distinct-personal-v1"
+ },
+ {
+  "id": "P-PER-08",
+  "cls": "P",
+  "genre": "PER",
+  "slot": 7,
+  "pairId": "PER-08",
+  "twin": "L-PER-08",
+  "title": "Bank account (block threat / contact details check)",
+  "principles": [
+   "authority",
+   "scarcity/urgency"
+  ],
+  "fr": {
+   "fromName": "Attijariwafa bank — Service clients",
+   "fromAddr": "attijarinet@attijari-verification.com",
+   "subject": "Votre accès Attijarinet sera bloqué",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Suite à une connexion inhabituelle, l’accès à votre espace Attijarinet a été limité par mesure de sécurité. Pour éviter le blocage définitif, vérifiez votre identité avant ce soir.",
+    "Ouvrez le lien ci-dessous, connectez-vous, puis confirmez votre numéro de carte bancaire et le code reçu par SMS.",
+    "Cordialement,\nAttijariwafa bank — attijarinet@attijari-verification.com"
+   ],
+   "link": {
+    "label": "https://attijarinet.attijariwafa.com/particulier/",
+    "url": "https://attijarinet.attijariwafa.com.verification-compte.net/particulier"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "Attijariwafa bank — خدمة الزبناء",
+   "fromAddr": "attijarinet@attijari-verification.com",
+   "subject": "سيتم حظر ولوجك إلى Attijarinet",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "بعد رصد عملية دخول غير معتادة، تم تقييد الولوج إلى فضائك Attijarinet كإجراء أمني. لتفادي الحظر النهائي، يرجى التحقق من هويتك قبل هذا المساء.",
+    "افتح الرابط أدناه، وسجل الدخول، ثم أكد رقم بطاقتك البنكية والرمز الذي ستتوصل به عبر رسالة نصية.",
+    "مع التحية،\nAttijariwafa bank — attijarinet@attijari-verification.com"
+   ],
+   "link": {
+    "label": "https://attijarinet.attijariwafa.com/particulier/",
+    "url": "https://attijarinet.attijariwafa.com.verification-compte.net/particulier"
+   },
+   "attachment": null
+  },
+  "nist": {
+   "fr": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use attijari-verification.com instead of attijariwafa.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows attijarinet.attijariwafa.com; destination is verification-compte.net.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card and one-time code request",
+      "count": 1,
+      "evidence": "Card number plus SMS code.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Permanent block of access.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Before tonight.",
+      "role": "Distinguishing cue"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "ar": {
+    "cues": [
+     {
+      "cue": "Lookalike domain (B.2.4)",
+      "count": 2,
+      "evidence": "Sender and signature use attijari-verification.com instead of attijariwafa.com.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Concealed link destination (B.2.3)",
+      "count": 1,
+      "evidence": "Link text shows attijarinet.attijariwafa.com; destination is verification-compte.net.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Payment-card and one-time code request",
+      "count": 1,
+      "evidence": "Card number plus SMS code.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Threat of penalty",
+      "count": 1,
+      "evidence": "Permanent block of access.",
+      "role": "Distinguishing cue"
+     },
+     {
+      "cue": "Time pressure (B.4.4)",
+      "count": 1,
+      "evidence": "Before tonight.",
+      "role": "Distinguishing cue"
+     }
+    ],
+    "total": 6,
+    "band": "Few"
+   },
+   "premiseEstimate": "High",
+   "status": "Provisional author annotation (v6 clarity rewrite); independently rate rendered versions before use."
+  },
+  "diagnosticCueCount": 5,
+  "equivalence": "Matched service, deadline, login request and destination cues in French and Arabic. Messages and offers are invented research scenarios, not actual provider communications. Sender mailboxes are scenario stand-ins.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Phishing: attijari-verification.com sender, link on verification-compte.net, and a request for card number plus SMS code under a block threat.",
+   "fr": "Phishing : l’adresse est attijari-verification.com et le lien mène à verification-compte.net. La banque ne vous demande jamais votre numéro de carte et votre code SMS pour « débloquer » un accès."
+  },
+  "wordCounts": {
+   "fr": 46,
+   "ar": 41
+  },
+  "revision": "clarity-v6",
+  "subgenre": "personal_banking"
+ },
+ {
+  "id": "L-PER-08",
+  "cls": "L",
+  "genre": "PER",
+  "slot": 3,
+  "pairId": "PER-08",
+  "twin": "P-PER-08",
+  "title": "Bank account (block threat / contact details check)",
+  "principles": [
+   "authority",
+   "scarcity/urgency"
+  ],
+  "fr": {
+   "fromName": "Attijariwafa bank — Service clients",
+   "fromAddr": "attijarinet@attijariwafa.com",
+   "subject": "Vos coordonnées dans votre espace bancaire",
+   "date": "Aujourd’hui · 09:15",
+   "body": [
+    "Bonjour Amine,",
+    "Nous vous invitons à vérifier le numéro de téléphone et l’adresse e-mail enregistrés dans votre espace Attijarinet, afin de continuer à recevoir les informations liées à votre compte.",
+    "Vous pouvez le faire quand vous le souhaitez dans les 48 heures, depuis le lien ci-dessous ou en vous connectant directement à votre espace habituel. Si les informations sont correctes, aucune modification n’est nécessaire.",
+    "Cordialement,\nAttijariwafa bank — attijarinet@attijariwafa.com"
+   ],
+   "link": {
+    "label": "https://attijarinet.attijariwafa.com/particulier/",
+    "url": "https://attijarinet.attijariwafa.com/particulier/"
+   },
+   "attachment": null
+  },
+  "ar": {
+   "fromName": "Attijariwafa bank — خدمة الزبناء",
+   "fromAddr": "attijarinet@attijariwafa.com",
+   "subject": "بيانات الاتصال في فضائك البنكي",
+   "date": "اليوم · 09:15",
+   "body": [
+    "السلام عليكم أمين،",
+    "ندعوك إلى مراجعة رقم الهاتف وعنوان البريد الإلكتروني المسجلين في فضائك Attijarinet، حتى تواصل التوصل بالمعلومات المرتبطة بحسابك.",
+    "يمكنك القيام بذلك متى شئت خلال 48 ساعة، عبر الرابط أدناه أو بالدخول مباشرة إلى فضائك المعتاد. إذا كانت المعلومات صحيحة، فلا حاجة إلى أي تعديل.",
+    "مع التحية،\nAttijariwafa bank — attijarinet@attijariwafa.com"
+   ],
+   "link": {
+    "label": "https://attijarinet.attijariwafa.com/particulier/",
+    "url": "https://attijarinet.attijariwafa.com/particulier/"
+   },
+   "attachment": null
+  },
+  "nist": null,
+  "diagnosticCueCount": 0,
+  "equivalence": "Matched service, deadline, login request and destination cues in French and Arabic. Messages and offers are invented research scenarios, not actual provider communications. Sender mailboxes are scenario stand-ins.",
+  "reviewerCheck": "v6 rewrite: check naturalness and that French and Arabic carry the same cues. No independent language validation is claimed.",
+  "explain": {
+   "en": "Legitimate (invented scenario): attijariwafa.com sender and link, no threat, no card or code requested, usual portal works.",
+   "fr": "Légitime (scénario inventé) : adresse et lien sur attijariwafa.com, aucune menace, aucun code ni numéro de carte demandé, et vous pouvez passer par votre espace habituel."
+  },
+  "wordCounts": {
+   "fr": 61,
+   "ar": 43
+  },
+  "revision": "clarity-v6",
+  "subgenre": "personal_banking"
+ }
+]
