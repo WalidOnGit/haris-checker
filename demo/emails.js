@@ -1,7 +1,7 @@
 // Emails shown in the demo inbox: 12 study emails (French and Arabic), 3 Darija /
 // mixed versions, and 4 legitimate emails written to show objective O3 (a warning that
-// may be a false alarm). The study emails are copies of tests/fixtures/, kept here
-// because the tests folder is not part of the installed extension.
+// may be a false alarm). The study emails are copies of the test fixtures of the source
+// repository, kept here because the tests are not part of the installed extension.
 window.DEMO_EMAILS = [
   {
     id: 'P-BUS-01-FR',

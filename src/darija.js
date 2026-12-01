@@ -1,5 +1,6 @@
 // Latin-script Darija layer. Pure code: no DOM, no network, no storage.
-// Reads the word list built from lexicon/Haris_Darija_Lexicon.xlsx and answers two questions:
+// Reads the Darija word list (src/darija-lexicon.js, generated from the workbook in the
+// source repository) and answers two questions:
 //   1. Which language is each sentence in (fr, en, ar, dar = Latin-script Darija, other)?
 //   2. Does a Darija sentence contain a cue (same cue ids and weights as French/Arabic)?
 (function (root) {
@@ -65,7 +66,7 @@
       const re = new RegExp('^' + pre + esc(sk) + post + '$');
       return (tok) => !!tok.skel && re.test(tok.skel);
     });
-    return { tests, darija: e.darija, text: e.text, fr: e.fr };
+    return { tests, darija: e.darija, text: e.text };
   }
   const CONCEPTS = {};
   for (const [name, c] of Object.entries(LEX.concepts))
@@ -300,8 +301,7 @@
               .slice(p.from, p.to + 1)
               .map((t) => t.raw)
               .join(' '),
-            concept: p.concept,
-            fr: p.entry.fr
+            concept: p.concept
           }))
         };
       }
