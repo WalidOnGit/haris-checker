@@ -13,7 +13,7 @@ window.DEMO_EMAILS = [
     body: [
       'Bonjour Amine,',
       'On prépare la paie chez Atlas Services à Casablanca. Peux-tu déposer ton RIB dans le formulaire ci-dessous sous 48 h ?',
-      'Le formulaire vous demandera votre identifiant et votre mot de passe de messagerie. Sans confirmation, le virement sera suspendu jusqu’au mois prochain.',
+      'Dans le formulaire, tu devras saisir ton identifiant et ton mot de passe de messagerie. Sans confirmation, le virement sera suspendu jusqu’au mois prochain.',
       'Merci,\nNadia — service RH'
     ],
     link: {
