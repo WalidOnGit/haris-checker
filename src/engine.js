@@ -113,6 +113,9 @@
       String(text || '').trim()
     );
   }
+  function isRedirector(d) {
+    return !!d && (cfg.REDIRECTORS || []).includes(d);
+  }
   function trustedDomains() {
     return cfg.TRUSTED_ORGS.flatMap((o) => o.domains);
   }
@@ -248,6 +251,10 @@
         if (!looksLikeUrl(l.text)) continue;
         const shown = getRegistrableDomain(l.text),
           real = getRegistrableDomain(l.href);
+        // A known email platform in the middle (click tracking) is explained, not flagged,
+        // unless the text shows a protected organization (bank, administration…):
+        // impersonating those through a mailing platform stays a strong sign.
+        if (isRedirector(real) && !isTrustedDomain(shown)) continue;
         if (shown && real && shown !== real)
           return cue('link-mismatch', shown + ' → ' + real);
       }
@@ -291,9 +298,10 @@
     },
     'contact-near-miss'(e) {
       const a = String(e.senderAddr || '').toLowerCase();
-      if (!a.includes('@') || cfg.KNOWN_CONTACTS.includes(a)) return null;
+      const known = knownContacts();
+      if (!a.includes('@') || known.includes(a)) return null;
       const [loc, dom] = a.split('@');
-      for (const k of cfg.KNOWN_CONTACTS) {
+      for (const k of known) {
         const [kl, kd] = k.split('@');
         if (kd === dom && editDistance(loc, kl) <= 2)
           return cue('contact-near-miss', a + ' ≠ ' + k);
@@ -445,7 +453,10 @@
           e.links.map((l) => getRegistrableDomain(l.href)).filter(Boolean)
         )
       ].filter(
-        (d) => !cfg.COMMON_LINK_DOMAINS.includes(d) && !isTrustedDomain(d)
+        (d) =>
+          !cfg.COMMON_LINK_DOMAINS.includes(d) &&
+          !isTrustedDomain(d) &&
+          !isRedirector(d) // the email's sending platform, not another site
       );
       const other = ds.filter((d) => d !== sd);
       return (other.length && other.length === ds.length) ||
@@ -565,14 +576,74 @@
       Math.round(100 * (1 - Math.exp(-(warning + weak) / 3.2)))
     );
   }
+  // ---- Personal data (objective O3), kept in the browser and passed to analyze() ----
+  // contacts: addresses the user added by marking a warning as wrong.
+  // marks: the user's "this warning is wrong" marks ({scope, cues, calib}).
+  let personal = { contacts: [], marks: [] };
+  function knownContacts() {
+    return cfg.KNOWN_CONTACTS.concat(personal.contacts);
+  }
+  // Who a mark applies to: the sender's site, or the full address for free mail
+  // (otherwise one gmail.com sender would change the result for every gmail.com sender).
+  function senderScope(addr) {
+    const d = getRegistrableDomain(addr);
+    if (!d) return '';
+    return cfg.FREE_MAIL.includes(d) ? String(addr).toLowerCase().trim() : d;
+  }
+  // Recalibration: a weak cue (weight 1) stops counting for a sender once the user
+  // has marked QUIET_AFTER warnings from that sender as wrong, each containing that cue.
+  const QUIET_AFTER = 2;
+  function quietCues(scope, marks) {
+    const n = {};
+    for (const m of marks || [])
+      if (m && m.scope === scope && m.calib !== false)
+        for (const id of new Set(m.cues || [])) n[id] = (n[id] || 0) + 1;
+    return Object.keys(n).filter((id) => n[id] >= QUIET_AFTER);
+  }
+  // Objective O3. A warning may be a false alarm when nothing strong was found
+  // (no cue of weight 3) and either every cue is weak or the sender is a known
+  // contact or organization. Only warnings the user sees (orange or red) qualify.
+  // This is a hint for the user, not a change of verdict: the score is unchanged.
+  const ORANGE_FROM = 35; // same band as the popup and the badge
+  function falseAlarmHint(cues, percent, senderKnown) {
+    const reasons = [];
+    if (percent < ORANGE_FROM || !cues.length || cues.some((c) => c.weight >= 3))
+      return { possible: false, reasons };
+    if (cues.every((c) => c.weight < 2)) reasons.push('weak-only');
+    if (senderKnown) reasons.push('known-sender');
+    return { possible: reasons.length > 0, reasons };
+  }
+  // Short identifier of an email (FNV-1a hash of sender, subject and start of the text),
+  // so a "this warning is wrong" mark can be found again without storing the email.
+  function emailKey(email) {
+    const src = [email.senderAddr, email.subject, email.body.slice(0, 300)]
+      .join('|')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+    let h = 0x811c9dc5;
+    for (let i = 0; i < src.length; i++) {
+      h ^= src.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, '0');
+  }
   /**
    * Main entry point for Gmail, the demo, and Node tests.
    * Input: senderName, senderAddr, subject, body, links [{text, href}],
    * attachments [filename], optional flags {spam}, and lang.
-   * Output: {risk, total, percent, status, cues, lang, facts}. Facts describe the email;
+   * Optional second argument: the user's own data {contacts, marks} (objective O3).
+   * Output: {risk, total, percent, status, cues, lang, facts, falseAlarm, key}. Cues with
+   * quieted: true are shown but not scored. Facts describe the email;
    * they do not add score unless a rule also produces a cue.
    */
-  function analyze(input) {
+  function analyze(input, mine) {
+    personal = {
+      contacts: ((mine && mine.contacts) || []).map((a) =>
+        String(a).toLowerCase()
+      ),
+      marks: (mine && mine.marks) || []
+    };
     // 1. Supply defaults so all callers use the same rule input shape.
     const email = {
       senderName: input.senderName || '',
@@ -593,8 +664,16 @@
       (darMain ? 'dar' : detectLang(email.subject + ' ' + email.body));
     // 2. Collect evidence, rank strongest first, and assign display sections.
     const cues = runRules(email).sort((a, b) => b.weight - a.weight);
-    const s = score(cues);
     const senderDomain = getRegistrableDomain(email.senderAddr);
+    // Recalibration from the user's marks. Only weak cues, and only when the email has
+    // no cue of weight 2 or 3: an email with a real warning sign is never softened.
+    // A quieted cue is still shown, marked as quieted, but is left out of the score.
+    const scope = senderScope(email.senderAddr);
+    const quiet = scope ? quietCues(scope, personal.marks) : [];
+    if (quiet.length && !cues.some((c) => c.weight >= 2))
+      for (const c of cues) if (quiet.includes(c.id)) c.quieted = true;
+    const active = cues.filter((c) => !c.quieted);
+    const s = score(active);
     for (const c of cues)
       c.section =
         SECTION_OF[c.id] || (c.evidence === senderDomain ? 'sender' : 'links');
@@ -603,8 +682,12 @@
       senderName: email.senderName,
       senderAddr: email.senderAddr,
       senderDomain,
+      scope,
+      myContact: personal.contacts.includes(
+        String(email.senderAddr).toLowerCase()
+      ),
       senderKnown:
-        cfg.KNOWN_CONTACTS.includes(String(email.senderAddr).toLowerCase()) ||
+        knownContacts().includes(String(email.senderAddr).toLowerCase()) ||
         isTrustedDomain(senderDomain),
       links: email.links.map((l) => ({
         text: String(l.text || '').slice(0, 80),
@@ -649,11 +732,16 @@
     facts.linkSites = facts.linkDomains.map((d) => ({
       domain: d,
       sender: d === senderDomain,
-      common: cfg.COMMON_LINK_DOMAINS.includes(d)
+      common: cfg.COMMON_LINK_DOMAINS.includes(d),
+      redirector: isRedirector(d)
     }));
+    // Email platforms the links pass through (shown to the user as a middleman).
+    facts.redirectors = facts.linkSites
+      .filter((x) => x.redirector)
+      .map((x) => x.domain);
     facts.allLinksToSender =
       facts.linkSites.length > 0 &&
-      facts.linkSites.every((x) => x.sender || x.common);
+      facts.linkSites.every((x) => x.sender || x.common || x.redirector);
     facts.secureLinks =
       email.links.length > 0 &&
       email.links.every((l) => /^https:/i.test(l.href || ''));
@@ -682,22 +770,31 @@
       const sec = SECTION_OF[id] || 'links';
       facts.checks[sec] = (facts.checks[sec] || 0) + 1;
     }
+    facts.quieted = cues.filter((c) => c.quieted).map((c) => c.id);
+    const percent = riskPercent(active);
     return {
       risk: s.risk,
       total: s.total,
-      percent: riskPercent(cues),
+      percent,
       // 'complete', or 'incomplete' when the sender, the text or its language could not be read.
       // Separate from risk: warnings found in an incomplete email are kept.
       status: facts.missing.length ? 'incomplete' : 'complete',
       cues,
       lang: email.lang,
-      facts
+      facts,
+      // O3: {possible, reasons: ['weak-only' | 'known-sender']}
+      falseAlarm: falseAlarmHint(active, percent, facts.senderKnown),
+      key: emailKey(email)
     };
   }
 
   // CommonJS for Node tests; BR_ENGINE global for browser script tags.
   const api = {
     analyze,
+    falseAlarmHint,
+    senderScope,
+    quietCues,
+    QUIET_AFTER,
     runRules,
     score,
     getRegistrableDomain,

@@ -7,7 +7,12 @@
 //     pressure cues as its French version (same sender and link), and the same verdict.
 //  4. Study emails: French/Arabic results match tests/fixtures/expected-tuning.json.
 //  5. Incomplete analysis: a missing sender or text is never shown as safe.
-//  6. Context: notifications vs requests, lookalike domains, IPv6 links.
+//  6. Context: notifications vs requests, lookalike domains, IPv6 links, click tracking
+//     through known email platforms.
+//  7. Objective O3: every cue has a "how to check" line in French and Arabic; the
+//     possible-false-alarm hint follows its rule, is the same in both languages,
+//     never appears on a study phishing email; marks quiet weak cues per sender only
+//     after two marks and never touch cues of weight 2 or 3; added contacts work.
 // These fixtures are tuning data. tests/fixtures-heldout/ is for final evaluation only.
 const fs = require('fs');
 const path = require('path');
@@ -334,7 +339,233 @@ for (const [addr, href, want] of DOMAINS) {
     `expected ${want} got [${ids}]`
   );
 }
-console.log(`   ${ok6}/${CONTEXT.length + DOMAINS.length} cases as expected`);
+// Click tracking through a known email platform: explained, not flagged, unless the
+// link text shows a protected organization.
+const REDIRECTS = [
+  // [label, sender, link text, link href, cue that must (true) or must not (false) appear]
+  ['Gumroad newsletter', 'jiggypuff@creators.gumroad.com', 'https://www.youtube.com/watch?v=1', 'https://gumroad.com/l/x', false],
+  ['Mailchimp newsletter', 'news@atlasshop.ma', 'atlasshop.ma/promo', 'https://atlasshop.us21.list-manage.com/track/click?u=1', false],
+  ['bank name through SendGrid', 'info@promo-mail.ma', 'www.attijariwafa.com', 'https://ct.sendgrid.net/ls/click?upn=1', true],
+  ['unknown middle site', 'news@atlasshop.ma', 'www.youtube.com', 'https://track.unknown-site.com/c', true]
+];
+for (const [label, addr, text, href, flagged] of REDIRECTS) {
+  const r = analyze({
+    senderName: 'News',
+    senderAddr: addr,
+    subject: 'Info',
+    body: 'Bonjour, merci de consulter votre espace client pour les détails.',
+    links: [{ text, href }]
+  });
+  const ids = r.cues.map((c) => c.id);
+  const ok =
+    ids.includes('link-mismatch') === flagged &&
+    (flagged || !ids.includes('link-sender-mismatch'));
+  ok6++;
+  if (!ok) ok6--;
+  report(ok, 'redirect: ' + label, `got [${ids}]`);
+}
+console.log(
+  `   ${ok6}/${CONTEXT.length + DOMAINS.length + REDIRECTS.length} cases as expected`
+);
+
+// 7. Objective O3: helping users recognize false alarms
+console.log('7. False alarms (objective O3)');
+const T = require('../src/i18n.js');
+const { RULES } = require('../src/engine.js');
+let ok7 = 0,
+  n7 = 0;
+const check7 = (ok, label, detail) => {
+  n7++;
+  ok7 += ok;
+  report(ok, label, detail);
+};
+// 7a. Texts: each rule has a title, an explanation and a "how to check" line in both languages.
+for (const lang of ['fr', 'ar']) {
+  const missing = Object.keys(RULES).filter(
+    (id) =>
+      !T[lang].cues[id] ||
+      T[lang].cues[id].length < 2 ||
+      !T[lang].how[id] ||
+      !T[lang].how[id].trim()
+  );
+  check7(!missing.length, `${lang}: texts for all ${Object.keys(RULES).length} cues`, `missing [${missing}]`);
+  const ui = T[lang].ui;
+  check7(
+    !!(ui.fa && ui.fa['weak-only'] && ui.fa['known-sender'] && ui.mark && ui.mark.button),
+    `${lang}: false-alarm and mark texts`
+  );
+}
+// 7b. The rule: [label, email, expected possible, expected reasons]
+const KNOWN = 'salma.formation@atlas-services.ma';
+const base = (o) =>
+  Object.assign(
+    {
+      senderName: 'Test',
+      senderAddr: 'info@exemple-boutique.ma',
+      subject: 'Info',
+      body: 'Bonjour, voici les informations demandées pour votre dossier.'
+    },
+    o
+  );
+const FA = [
+  [
+    'three weak cues, unknown sender',
+    base({
+      subject: 'Dernier jour',
+      body: 'C’est le dernier jour pour participer. Le gagnant du tirage recevra un bon d’achat. Offre exclusive.',
+      links: [{ text: 'Participer', href: 'https://click.mailing-partner.com/x' }]
+    }),
+    true,
+    ['weak-only']
+  ],
+  [
+    'known contact, risky attachment only',
+    base({ senderAddr: KNOWN, attachments: ['planning.xlsm'] }),
+    true,
+    ['known-sender']
+  ],
+  [
+    'known contact, but asks for an SMS code (strong cue)',
+    base({
+      senderAddr: KNOWN,
+      body: 'Envoyez-moi le code reçu par SMS, c’est urgent, sinon le dossier sera bloqué.'
+    }),
+    false,
+    []
+  ],
+  [
+    'unknown sender, risky attachment (warning, not weak)',
+    base({ attachments: ['facture.xlsm'] }),
+    false,
+    []
+  ],
+  ['no cue at all', base({}), false, []],
+  [
+    'one weak cue (green, no warning shown)',
+    base({ body: 'Merci de répondre avant ce soir pour confirmer votre place à la réunion.' }),
+    false,
+    []
+  ]
+];
+for (const [label, email, want, reasons] of FA) {
+  const r = analyze(email);
+  const ok =
+    r.falseAlarm.possible === want && same(r.falseAlarm.reasons, reasons);
+  check7(ok, label, `expected ${want} [${reasons}] got ${r.falseAlarm.possible} [${r.falseAlarm.reasons}] (${r.percent}%, [${r.cues.map((c) => c.id)}])`);
+}
+// 7c. Never on a study phishing email, in French or Arabic (tuning set).
+let phishHinted = [];
+for (const s of tuning)
+  for (const lang of ['fr', 'ar']) {
+    const r = analyze(fromFixture(s[lang], { lang }));
+    if (s.cls === 'P' && r.falseAlarm.possible) phishHinted.push(s.id + '-' + lang);
+  }
+check7(!phishHinted.length, 'no hint on study phishing emails (FR and AR)', `[${phishHinted}]`);
+// 7d. Same hint in French and Arabic for the O3 demo pairs.
+global.window = global.window || {};
+require('../demo/emails.js');
+const demo = window.DEMO_EMAILS;
+const demoIn = (m) => ({
+  senderName: m.fromName,
+  senderAddr: m.fromAddr,
+  subject: m.subject,
+  body: m.body.join('\n'),
+  links: m.link ? [{ text: m.link.label, href: m.link.url }] : [],
+  attachments: m.attachment ? [m.attachment] : []
+});
+for (const pair of ['FA-PROMO', 'FA-KNOWN']) {
+  const fr = analyze(demoIn(demo.find((m) => m.id === pair + '-FR')));
+  const ar = analyze(demoIn(demo.find((m) => m.id === pair + '-AR')));
+  check7(
+    fr.falseAlarm.possible &&
+      ar.falseAlarm.possible &&
+      same(fr.falseAlarm.reasons, ar.falseAlarm.reasons) &&
+      same(fr.cues.map((c) => c.id), ar.cues.map((c) => c.id)),
+    pair + ': same cues and hint in French and Arabic'
+  );
+}
+// 7e. The key used to remember a mark is stable for the same email and differs otherwise.
+const k1 = analyze(base({})).key,
+  k2 = analyze(base({})).key,
+  k3 = analyze(base({ subject: 'Autre' })).key;
+check7(k1 === k2 && k1 !== k3 && /^[0-9a-f]{8}$/.test(k1), 'email key stable and distinct');
+// 7f. Recalibration from marks: weak cues stop counting for a sender after 2 marks.
+const promo = (lang) => demoIn(demo.find((m) => m.id === 'FA-PROMO-' + lang));
+const markOf = (r) => ({ scope: r.facts.scope, cues: r.cues.map((c) => c.id) });
+for (const lang of ['FR', 'AR']) {
+  const r0 = analyze(promo(lang));
+  const m = markOf(r0);
+  const r1 = analyze(promo(lang), { marks: [m] });
+  const r2 = analyze(promo(lang), { marks: [m, m] });
+  check7(
+    r1.percent === r0.percent && !r1.facts.quieted.length,
+    lang + ': one mark changes nothing'
+  );
+  check7(
+    r2.percent < 35 &&
+      same(r2.facts.quieted.slice().sort(), m.cues.slice().sort()) &&
+      r2.cues.length === r0.cues.length,
+    lang + ': two marks quiet the weak cues (still listed, not scored)',
+    `got ${r2.percent}% quieted [${r2.facts.quieted}]`
+  );
+  const r3 = analyze(promo(lang), {
+    marks: [m, Object.assign({}, m, { calib: false })]
+  });
+  check7(r3.percent === r0.percent, lang + ': "count them again" undoes it');
+}
+const twoMarks = (() => {
+  const m = markOf(analyze(promo('FR')));
+  return [m, m];
+})();
+const strongSame = {
+  senderAddr: 'promo@marjane-promo.ma',
+  subject: 'Dernier jour',
+  body: 'Entrez votre mot de passe sur la page. C’est le dernier jour, offre exclusive.',
+  links: [{ text: 'ici', href: 'https://click.mailing-partner.com/m' }]
+};
+const s0 = analyze(strongSame),
+  s1 = analyze(strongSame, { marks: twoMarks });
+check7(
+  s1.percent === s0.percent && !s1.facts.quieted.length,
+  'same site, password request: never softened',
+  `${s0.percent}% -> ${s1.percent}%`
+);
+const otherSite = analyze(
+  Object.assign(promo('FR'), { senderAddr: 'news@autre-boutique.ma' }),
+  { marks: twoMarks }
+);
+check7(!otherSite.facts.quieted.length, 'marks apply only to their sender site');
+const fm = (addr) =>
+  base({
+    senderAddr: addr,
+    subject: 'Dernier jour',
+    body: 'C’est le dernier jour pour participer. Le gagnant du tirage recevra un bon d’achat. Offre exclusive.',
+    links: [{ text: 'Participer', href: 'https://click.mailing-partner.com/x' }]
+  });
+const fmMarks = (() => {
+  const m = markOf(analyze(fm('ami.club@gmail.com')));
+  return [m, m];
+})();
+check7(
+  analyze(fm('ami.club@gmail.com'), { marks: fmMarks }).facts.quieted.length > 0 &&
+    !analyze(fm('autre@gmail.com'), { marks: fmMarks }).facts.quieted.length,
+  'free mail: marks apply to the address, not to all gmail.com'
+);
+// 7g. Personal contacts: known sender, and near copies of them are caught.
+const pc = { contacts: ['amine.b@gmail.com'] };
+const known = analyze(base({ senderAddr: 'amine.b@gmail.com' }), pc);
+const copy = analyze(base({ senderAddr: 'amine.b2@gmail.com' }), pc);
+const noPc = analyze(base({ senderAddr: 'amine.b2@gmail.com' }));
+check7(
+  known.facts.senderKnown && known.facts.myContact,
+  'added contact counts as a known sender'
+);
+check7(
+  copy.cues.some((c) => c.id === 'contact-near-miss') &&
+    !noPc.cues.some((c) => c.id === 'contact-near-miss'),
+  'near copy of an added contact is flagged'
+);
+console.log(`   ${ok7}/${n7} checks as expected`);
 
 console.log(fails ? `\n${fails} check(s) failed.` : '\nAll checks passed.');
 process.exit(fails ? 1 : 0);

@@ -3,7 +3,7 @@
 (function (root) {
   const LEX = {
  "source": "lexicon/Haris_Darija_Lexicon.xlsx",
- "built": "2026-11-30",
+ "built": "2026-12-01",
  "concepts": {
   "SEND": {
    "topic": null,
@@ -269,7 +269,7 @@
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "confirmer"
+     "fr": "vérifier / s’assurer"
     },
     {
      "text": "confirmi",
@@ -565,14 +565,14 @@
      "match": "flexible",
      "part": "noun",
      "darija": true,
-     "fr": "photo"
+     "fr": "photos"
     },
     {
      "text": "tsawr",
      "match": "flexible",
      "part": "noun",
      "darija": true,
-     "fr": "photo"
+     "fr": "photos"
     },
     {
      "text": "photo",
@@ -1393,7 +1393,7 @@
      "match": "flexible",
      "part": "noun",
      "darija": true,
-     "fr": "entre nous"
+     "fr": "entre vous"
     },
     {
      "text": "bini o binek",
@@ -1587,42 +1587,42 @@
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "va être perdu / coupé… (gha- collé)"
+     "fr": "sera perdu"
     },
     {
      "text": "ghatkhser",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "va être perdu / coupé… (gha- collé)"
+     "fr": "tu perdras"
     },
     {
      "text": "ghatt9te3",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "va être perdu / coupé… (gha- collé)"
+     "fr": "sera coupé"
     },
     {
      "text": "ghattsed",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "va être perdu / coupé… (gha- collé)"
+     "fr": "sera fermé"
     },
     {
      "text": "ghattlgha",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "va être perdu / coupé… (gha- collé)"
+     "fr": "sera annulé"
     },
     {
      "text": "ghattbloka",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "va être perdu / coupé… (gha- collé)"
+     "fr": "sera bloqué"
     },
     {
      "text": "yb9a m7bous",
@@ -1753,35 +1753,35 @@
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "sera perdu / tu vas perdre / sera bloqué"
+     "fr": "se perdre"
     },
     {
      "text": "tkhser",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "sera perdu / tu vas perdre / sera bloqué"
+     "fr": "perdre"
     },
     {
      "text": "tkhsar",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "sera perdu / tu vas perdre / sera bloqué"
+     "fr": "perdre"
     },
     {
      "text": "t5ser",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "sera perdu / tu vas perdre / sera bloqué"
+     "fr": "perdre"
     },
     {
      "text": "tbloka",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "sera perdu / tu vas perdre / sera bloqué"
+     "fr": "être bloqué"
     }
    ]
   },
@@ -1910,70 +1910,70 @@
      "match": "flexible",
      "part": "word",
      "darija": true,
-     "fr": "en 24 h / dans l’heure"
+     "fr": "24 heures"
     },
     {
      "text": "24h",
      "match": "flexible",
      "part": "word",
      "darija": true,
-     "fr": "en 24 h / dans l’heure"
+     "fr": "24 heures"
     },
     {
      "text": "f had sa3a",
      "match": "flexible",
      "part": "word",
      "darija": true,
-     "fr": "en 24 h / dans l’heure"
+     "fr": "à cette heure / dans l’heure"
     },
     {
      "text": "qbel lil",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avant ce soir / minuit"
+     "fr": "avant la nuit"
     },
     {
      "text": "9bel lil",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avant ce soir / minuit"
+     "fr": "avant la nuit"
     },
     {
      "text": "nos lil",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avant ce soir / minuit"
+     "fr": "minuit"
     },
     {
      "text": "ns lil",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avant ce soir / minuit"
+     "fr": "minuit"
     },
     {
      "text": "9bel minuit",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avant ce soir / minuit"
+     "fr": "avant minuit"
     },
     {
      "text": "qbel minuit",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avant ce soir / minuit"
+     "fr": "avant minuit"
     },
     {
      "text": "9bel l3chiya",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avant ce soir / minuit"
+     "fr": "avant le soir"
     },
     {
      "text": "ghir lyoum",
@@ -2001,14 +2001,14 @@
      "match": "flexible",
      "part": "word",
      "darija": true,
-     "fr": "aujourd’hui seulement / dernier jour"
+     "fr": "fin de journée / dernier jour"
     },
     {
      "text": "akher nhar",
      "match": "flexible",
      "part": "word",
      "darija": true,
-     "fr": "aujourd’hui seulement / dernier jour"
+     "fr": "fin de journée / dernier jour"
     }
    ]
   },
@@ -2314,70 +2314,70 @@
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "ne donne pas / n’envoie pas / nous ne demandons pas"
+     "fr": "ne donne pas"
     },
     {
      "text": "mata3ti",
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "ne donne pas / n’envoie pas / nous ne demandons pas"
+     "fr": "ne donne pas"
     },
     {
      "text": "matsift",
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "ne donne pas / n’envoie pas / nous ne demandons pas"
+     "fr": "n’envoie pas"
     },
     {
      "text": "matsifti",
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "ne donne pas / n’envoie pas / nous ne demandons pas"
+     "fr": "n’envoie pas"
     },
     {
      "text": "matktb",
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "ne donne pas / n’envoie pas / nous ne demandons pas"
+     "fr": "n’écris pas"
     },
     {
      "text": "matdkhl",
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "ne donne pas / n’envoie pas / nous ne demandons pas"
+     "fr": "ne saisis pas"
     },
     {
      "text": "matpartagi",
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "ne donne pas / n’envoie pas / nous ne demandons pas"
+     "fr": "ne partage pas"
     },
     {
      "text": "makantlb",
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "ne donne pas / n’envoie pas / nous ne demandons pas"
+     "fr": "je / nous ne demandons pas"
     },
     {
      "text": "makaytlb",
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "ne donne pas / n’envoie pas / nous ne demandons pas"
+     "fr": "il ne demande pas"
     },
     {
      "text": "maghantlb",
      "match": "flexible",
      "part": "verb",
      "darija": true,
-     "fr": "ne donne pas / n’envoie pas / nous ne demandons pas"
+     "fr": "je / nous ne demanderons pas"
     }
    ]
   },
@@ -2422,112 +2422,112 @@
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "de / appartenant à"
     },
     {
      "text": "dial",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "de / appartenant à"
     },
     {
      "text": "diyal",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "de / appartenant à"
     },
     {
      "text": "dyali",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à moi"
     },
     {
      "text": "diali",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à moi"
     },
     {
      "text": "dyalek",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à toi"
     },
     {
      "text": "dialek",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à toi"
     },
     {
      "text": "dyalk",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à toi"
     },
     {
      "text": "dialk",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à toi"
     },
     {
      "text": "dyalkom",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à vous"
     },
     {
      "text": "dialkom",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à vous"
     },
     {
      "text": "dyalna",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à nous"
     },
     {
      "text": "dialna",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à nous"
     },
     {
      "text": "dyalo",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à lui"
     },
     {
      "text": "dialo",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à lui"
     },
     {
      "text": "dyalha",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "de / à (possession)"
+     "fr": "à elle"
     },
     {
      "text": "wach",
@@ -2597,35 +2597,35 @@
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "tu es / il est"
+     "fr": "tu es (masculin)"
     },
     {
      "text": "raki",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "tu es / il est"
+     "fr": "tu es (féminin)"
     },
     {
      "text": "rah",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "tu es / il est"
+     "fr": "il est / marqueur d’insistance"
     },
     {
      "text": "raha",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "tu es / il est"
+     "fr": "elle est"
     },
     {
      "text": "rahom",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "tu es / il est"
+     "fr": "ils sont"
     },
     {
      "text": "3afak",
@@ -2681,70 +2681,70 @@
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "il faut que tu / nous"
+     "fr": "tu dois"
     },
     {
      "text": "khassk",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "il faut que tu / nous"
+     "fr": "tu dois"
     },
     {
      "text": "khasek",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "il faut que tu / nous"
+     "fr": "tu dois"
     },
     {
      "text": "khask",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "il faut que tu / nous"
+     "fr": "tu dois"
     },
     {
      "text": "5assk",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "il faut que tu / nous"
+     "fr": "tu dois"
     },
     {
      "text": "khassna",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "il faut que tu / nous"
+     "fr": "nous devons"
     },
     {
      "text": "khassni",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "il faut que tu / nous"
+     "fr": "je dois"
     },
     {
      "text": "bghit",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "je veux / nous voulons"
+     "fr": "je veux / voulais"
     },
     {
      "text": "bghina",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "je veux / nous voulons"
+     "fr": "nous voulons / voulions"
     },
     {
      "text": "bghiti",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "je veux / nous voulons"
+     "fr": "tu veux / voulais"
     },
     {
      "text": "chi",
@@ -2765,7 +2765,7 @@
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "un peu / quelque"
+     "fr": "un peu"
     },
     {
      "text": "kayn",
@@ -2807,434 +2807,434 @@
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "ici / ceci"
+     "fr": "ici / nous"
     },
     {
      "text": "hadi",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "ici / ceci"
+     "fr": "celle-ci"
     },
     {
      "text": "hada",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "ici / ceci"
+     "fr": "celui-ci"
     },
     {
      "text": "hadchi",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "ici / ceci"
+     "fr": "cela / tout ça"
     },
     {
      "text": "hadshi",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "ici / ceci"
+     "fr": "cela / tout ça"
     },
     {
      "text": "hadxi",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "ici / ceci"
+     "fr": "cela / tout ça"
     },
     {
      "text": "mzyan",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "bien / d’accord / beaucoup"
+     "fr": "bien / bon"
     },
     {
      "text": "mzyana",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "bien / d’accord / beaucoup"
+     "fr": "bien / bon"
     },
     {
      "text": "safi",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "bien / d’accord / beaucoup"
+     "fr": "ça suffit / d’accord"
     },
     {
      "text": "wakha",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "bien / d’accord / beaucoup"
+     "fr": "d’accord / même si"
     },
     {
      "text": "wakhha",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "bien / d’accord / beaucoup"
+     "fr": "d’accord / même si"
     },
     {
      "text": "bzaf",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "bien / d’accord / beaucoup"
+     "fr": "beaucoup"
     },
     {
      "text": "bzzaf",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "bien / d’accord / beaucoup"
+     "fr": "beaucoup"
     },
     {
      "text": "chno",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "quoi / quand / pourquoi / comment"
+     "fr": "quoi"
     },
     {
      "text": "achno",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "quoi / quand / pourquoi / comment"
+     "fr": "quoi"
     },
     {
      "text": "ach",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "quoi / quand / pourquoi / comment"
+     "fr": "quoi"
     },
     {
      "text": "imta",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "quoi / quand / pourquoi / comment"
+     "fr": "quand"
     },
     {
      "text": "3lach",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "quoi / quand / pourquoi / comment"
+     "fr": "pourquoi"
     },
     {
      "text": "3lash",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "quoi / quand / pourquoi / comment"
+     "fr": "pourquoi"
     },
     {
      "text": "kifach",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "quoi / quand / pourquoi / comment"
+     "fr": "comment"
     },
     {
      "text": "kifash",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "quoi / quand / pourquoi / comment"
+     "fr": "comment"
     },
     {
      "text": "lyoum",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "aujourd’hui / demain / hier"
+     "fr": "aujourd’hui"
     },
     {
      "text": "lyom",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "aujourd’hui / demain / hier"
+     "fr": "aujourd’hui"
     },
     {
      "text": "ghedda",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "aujourd’hui / demain / hier"
+     "fr": "demain"
     },
     {
      "text": "ghda",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "aujourd’hui / demain / hier"
+     "fr": "demain"
     },
     {
      "text": "lbare7",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "aujourd’hui / demain / hier"
+     "fr": "hier"
     },
     {
      "text": "walakin",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "mais / ou"
+     "fr": "mais"
     },
     {
      "text": "wla",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "mais / ou"
+     "fr": "ou / est devenu"
     },
     {
      "text": "ola",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "mais / ou"
+     "fr": "ou / est devenu"
     },
     {
      "text": "m3a",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avec / sur / chez"
+     "fr": "avec"
     },
     {
      "text": "3la",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avec / sur / chez"
+     "fr": "sur / à propos de"
     },
     {
      "text": "3and",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avec / sur / chez"
+     "fr": "chez / auprès de"
     },
     {
      "text": "3ndek",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avec / sur / chez"
+     "fr": "chez toi / tu as"
     },
     {
      "text": "3ndk",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avec / sur / chez"
+     "fr": "chez toi / tu as"
     },
     {
      "text": "3likom",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avec / sur / chez"
+     "fr": "sur vous / à vous de"
     },
     {
      "text": "3lik",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "avec / sur / chez"
+     "fr": "sur toi / à toi de"
     },
     {
      "text": "lik",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "à toi / à nous"
+     "fr": "à toi"
     },
     {
      "text": "lek",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "à toi / à nous"
+     "fr": "à toi"
     },
     {
      "text": "lina",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "à toi / à nous"
+     "fr": "à nous"
     },
     {
      "text": "lia",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "à toi / à nous"
+     "fr": "à moi"
     },
     {
      "text": "lna",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "à toi / à nous"
+     "fr": "à nous"
     },
     {
      "text": "likom",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "à toi / à nous"
+     "fr": "à vous"
     },
     {
      "text": "lih",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "à toi / à nous"
+     "fr": "à lui"
     },
     {
      "text": "liha",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "à toi / à nous"
+     "fr": "à elle"
     },
     {
      "text": "nta",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "toi / encore / seulement / sans / jour"
+     "fr": "toi (masculin)"
     },
     {
      "text": "nti",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "toi / encore / seulement / sans / jour"
+     "fr": "toi (féminin)"
     },
     {
      "text": "ntoma",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "toi / encore / seulement / sans / jour"
+     "fr": "vous"
     },
     {
      "text": "ntouma",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "toi / encore / seulement / sans / jour"
+     "fr": "vous"
     },
     {
      "text": "mazal",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "toi / encore / seulement / sans / jour"
+     "fr": "encore / toujours"
     },
     {
      "text": "ghir",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "toi / encore / seulement / sans / jour"
+     "fr": "seulement"
     },
     {
      "text": "bla",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "toi / encore / seulement / sans / jour"
+     "fr": "sans"
     },
     {
      "text": "nhar",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "toi / encore / seulement / sans / jour"
+     "fr": "jour"
     },
     {
      "text": "salam",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "salut / frère / sœur"
+     "fr": "salut / paix"
     },
     {
      "text": "slm",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "salut / frère / sœur"
+     "fr": "salut / paix"
     },
     {
      "text": "khoya",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "salut / frère / sœur"
+     "fr": "mon frère"
     },
     {
      "text": "khti",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "salut / frère / sœur"
+     "fr": "ma sœur"
     },
     {
      "text": "lflous",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "argent / famille / de toi"
+     "fr": "argent"
     },
     {
      "text": "flous",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "argent / famille / de toi"
+     "fr": "argent"
     },
     {
      "text": "l3ayla",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "argent / famille / de toi"
+     "fr": "famille"
     },
     {
      "text": "mnk",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "argent / famille / de toi"
+     "fr": "de toi"
     },
     {
      "text": "menk",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "argent / famille / de toi"
+     "fr": "de toi"
     },
     {
      "text": "mnek",
      "match": "exact",
      "part": "word",
      "darija": true,
-     "fr": "argent / famille / de toi"
+     "fr": "de toi"
     }
    ]
   }

@@ -140,7 +140,14 @@
    * Darija sentence full of French is reported as code-switched.
    */
   function sentenceLang(text, tokens) {
-    tokens = tokens || tokenize(text);
+    // Email and web addresses say nothing about the language: a name inside an address
+    // ("salma@…", "facturation@…") must not make a signature line Darija.
+    const clean = String(text).replace(
+      /[^\s@]+@[^\s@]+|\b(?:https?:\/\/|www\.)\S+/gi,
+      ' '
+    );
+    tokens = clean !== String(text) ? tokenize(clean) : tokens || tokenize(text);
+    text = clean;
     const ar = (String(text).match(/[؀-ۿ]/g) || []).length;
     const la = (String(text).match(/[a-zA-ZÀ-ÿ]/g) || []).length;
     if (ar > la) return { lang: 'ar', dar: 0, fr: 0 };

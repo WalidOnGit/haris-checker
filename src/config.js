@@ -143,6 +143,23 @@
     'apple.co',
     'w3.org'
   ];
+  // Email platforms that send every click through their own server first (to count it),
+  // then forward the reader to the real site. A link shown as youtube.com that goes to
+  // gumroad.com is then a normal newsletter link, not a hidden address. Only the most
+  // used platforms; registrable domains of their click-tracking addresses.
+  const REDIRECTORS = [
+    'gumroad.com', // Gumroad
+    'list-manage.com', // Mailchimp
+    'mailchi.mp', // Mailchimp
+    'sendgrid.net', // SendGrid (ct.sendgrid.net)
+    'awstrack.me', // Amazon SES
+    'hubspotlinks.com', // HubSpot
+    'substack.com', // Substack
+    'convertkit-mail.com', // ConvertKit / Kit
+    'mlsend.com', // MailerLite
+    'klclick.com', // Klaviyo
+    'rs6.net' // Constant Contact
+  ];
   const SHORTENERS = [
     'bit.ly',
     'tinyurl.com',
@@ -162,6 +179,7 @@
     RISKY_EXT,
     COMMON_LINK_DOMAINS,
     SHORTENERS,
+    REDIRECTORS,
     TRUSTED_ORGS,
     KNOWN_CONTACTS,
     FREE_MAIL,

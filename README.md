@@ -10,7 +10,18 @@ Clicking the icon on an open email shows a risk index (green, orange or red), th
 
 It reads French, Arabic, English and Moroccan Darija written in Latin letters, including emails that mix Darija and French. The same sign carries the same weight in every language. If it cannot read the sender or the text (for example an email that is only an image), it says the analysis is incomplete instead of showing green.
 
-Everything runs in the browser. No email content is stored or sent anywhere; the only thing saved is the interface language.
+Since version 1.1.0 it also helps you judge false alarms yourself (objective O3 of the project):
+
+- every warning comes with a "Comment vérifier" line: one concrete way to check that sign yourself;
+- when only weak signs were found, or the sender is a known contact or service and nothing strong was found, the popup says the warning may be a false alarm and lists what to verify;
+- at the end of the details, "Cet avertissement est faux" lets you mark a warning as wrong. The popup explains what will happen before you click, and what changed after:
+  - the sender is added to your known contacts (unless the warning was about the sender itself, such as a lookalike address). From then on, an address that is almost identical to it is flagged;
+  - once you have marked two warnings from the same sender as wrong, the weak signs that came back in both (a deadline, a promise, a link to another site) stop counting for that sender. They are still shown, labelled as your choice, and "Les compter de nouveau" turns them back on. Signs of weight 2 or 3 (a password request, a hidden link, a lookalike sender, a dangerous file…) always count, and an email that has one is never softened;
+  - "Annuler" removes the mark.
+
+Links that go through a well-known email platform first (Gumroad, Mailchimp, SendGrid, Amazon SES, HubSpot, Substack, Kit, MailerLite, Klaviyo, Constant Contact) are no longer reported as hidden addresses. These platforms act as a middleman: they count the click, then send you to the real site. The popup explains this instead. If the link text shows a protected organization (a bank, an administration), the warning stays.
+
+Everything runs in the browser. Nothing is sent anywhere. The only things saved, in the browser only, are the interface language, the contacts you added and your marks. A mark keeps a short hash of the email, the sender's site (or the address, for free mail such as gmail.com), the ids of the signs found, the language, the index and the date; never the text or the subject.
 
 ## Trying it
 
@@ -28,11 +39,11 @@ There is no framework and no build step for the extension, only plain JavaScript
 - `src/config.js` has the weights, the thresholds and the trusted contacts (the study's fictional contact list and a few real Moroccan services).
 - `src/i18n.js` has all the popup text in French and Arabic. `_locales/` only holds the name and description Chrome shows for the extension.
 - `popup.html`, `popup.css` and `popup.js` draw the result. `src/content.js` and `src/background.js` connect Gmail, the popup and the icon badge.
-- `demo/` is a small inbox with copies of the study emails.
+- `demo/` is a small inbox with copies of the study emails, plus four legitimate emails that show the false-alarm help.
 
 Each rule returns one cue with an id and a weight: 1 is a weak sign, 2 or 3 a warning. The risk index grows with the weights and levels off. Since it comes from rule weights, it is an index, not a probability.
 
-To add a rule: give it an id and a weight in `config.js`, write it in the `RULES` object of `engine.js`, say which popup section it belongs to in `SECTION_OF`, and add its French and Arabic title and explanation in `i18n.js`.
+To add a rule: give it an id and a weight in `config.js`, write it in the `RULES` object of `engine.js`, say which popup section it belongs to in `SECTION_OF`, and add its French and Arabic title, explanation and "how to check" line (`cues` and `how`) in `i18n.js`.
 
 ## Darija words
 
@@ -51,16 +62,17 @@ node tests/test.js
 node tests/harness.js tests/fixtures/tuning.json --detail
 ```
 
-`test.js` runs all the automated checks and fails if a result changes: the Darija sentences, language detection, French versus Darija results on the study emails, the expected results of the study emails, incomplete emails, and context cases such as notifications versus real requests and lookalike domains. `harness.js` prints the verdict and the cues for each email.
+`test.js` runs all the automated checks and fails if a result changes: the Darija sentences, language detection, French versus Darija results on the study emails, the expected results of the study emails, incomplete emails, context cases such as notifications versus real requests and lookalike domains, and the false-alarm help (every sign has its texts in both languages, the hint follows its rule, is the same in French and Arabic, and never appears on a study phishing email). `harness.js` prints the verdict and the cues for each email.
 
 `tests/fixtures/` holds the examples I used while building the rules. `tests/fixtures-heldout/` holds four study email pairs picked at random (see `split.json`), kept aside for the final evaluation rather than for adjusting the rules.
 
 ## Limitations
 
 - Detection is rule-based, so an email that avoids the listed signs is not flagged.
-- The trusted contacts are the study's, not the user's own.
+- The trusted contacts are the study's, plus the senders the user adds by marking a warning as wrong.
 - Gmail can change its page structure, which would break `src/gmail.js`.
 - Darija written in Arabic letters is not covered.
+- A phishing email sent through one of the listed email platforms, with a link whose text does not show a protected organization, does not get the hidden-link warning (its other signs still count).
 - Attachments are only checked by file name, and domains are split using a short list of suffixes rather than the full Public Suffix List.
 
 ## Credits

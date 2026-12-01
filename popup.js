@@ -1,14 +1,30 @@
 // Popup: asks the open Gmail tab for its analysis and draws it.
 // Text that comes from the email is always inserted with textContent.
 (function () {
-  const DEFAULTS = { lang: 'auto' };
+  // falseAlarms: emails the user marked as "this warning is wrong" (objective O3).
+  // myContacts: senders the user added to their known contacts by marking a warning as wrong.
+  const DEFAULTS = { lang: 'auto', falseAlarms: [], myContacts: [] };
+  const MAX_MARKS = 200;
   const hasChrome = typeof chrome !== 'undefined' && chrome.storage;
   const params = new URLSearchParams(location.search);
   const app = document.getElementById('app');
   // last: most recent analysis; open: whether the explanation panel is expanded.
   let settings = Object.assign({}, DEFAULTS),
     last = null,
-    open = false;
+    lastEmail = null, // demo mode only: the raw email, so it can be analyzed again
+    open = false,
+    animated = null; // key of the last email whose score was animated
+  // Motion is skipped when the system asks for reduced motion.
+  const calm = () =>
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Isolate an address or a site inside a sentence (keeps Arabic text in order).
+  // Hyphens become non-breaking hyphens so "marjane-promo.ma" never splits across lines.
+  const iso = (x) => '\u2068' + String(x).replace(/-/g, '\u2011') + '\u2069';
+  const personal = () => ({
+    contacts: settings.myContacts || [],
+    marks: settings.falseAlarms || []
+  });
   // Build elements without interpreting email text as HTML.
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -51,8 +67,13 @@
         b.setAttribute('aria-pressed', String(b.dataset.lang === settings.lang))
       );
     document.querySelector('.seg [data-lang="auto"]').textContent = U.auto;
+    const demo = document.getElementById('demoLink');
+    demo.title = U.demo;
+    demo.setAttribute('aria-label', U.demo);
     app.textContent = '';
     if (!result) return empty(U.emptyTitle, U.emptyText);
+    // Cues the user quieted for this sender are shown in the details but not counted.
+    const active = result.cues.filter((c) => !c.quieted);
 
     // Grey = incomplete: nothing found, but the sender or the text could not be read.
     // Missing information is not shown as green. Warnings found are always kept.
@@ -73,7 +94,7 @@
       el(
         'div',
         'verdict',
-        t === 'green' && result.cues.length ? U.verdict.greenWeak : U.verdict[t]
+        t === 'green' && active.length ? U.verdict.greenWeak : U.verdict[t]
       )
     );
     top.appendChild(pct);
@@ -92,9 +113,28 @@
     });
     if (t !== 'grey') {
       const pin = el('span', 'pin');
-      pin.style.insetInlineStart =
-        Math.max(1, Math.min(99, result.percent)) + '%';
+      const at = Math.max(1, Math.min(99, result.percent)) + '%';
       meter.appendChild(pin);
+      // Animate once per email (not on language switch or redraws): the number counts
+      // up and the marker glides to its place in about 400 ms.
+      if (animated !== result.key && !calm()) {
+        animated = result.key;
+        pin.style.insetInlineStart = '1%';
+        const num = pct.firstChild,
+          to = result.percent,
+          t0 = performance.now();
+        const ease = (x) => 1 - Math.pow(1 - x, 4);
+        num.nodeValue = '0';
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / 400);
+          num.nodeValue = String(Math.round(to * ease(k)));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(() => {
+          pin.style.insetInlineStart = at;
+          requestAnimationFrame(step);
+        });
+      } else pin.style.insetInlineStart = at;
     }
     score.appendChild(meter);
     if (t === 'green') score.appendChild(el('p', 'note', U.greenNote));
@@ -114,38 +154,96 @@
     app.appendChild(score);
 
     // main reason, in one line
-    if (result.cues.length) {
-      const c = result.cues[0],
+    // Signs the user said are normal for this sender, with a way to count them again.
+    if (result.facts.quieted && result.facts.quieted.length) {
+      const q = el('div', 'note calnote');
+      q.appendChild(
+        el(
+          'p',
+          null,
+          U.cal.note(
+            iso(result.facts.scope),
+            result.facts.quieted
+              .map((id) => (T.cues[id] || [id])[0])
+              .join(lang === 'ar' ? '، ' : ', ')
+          )
+        )
+      );
+      const re = el('button', 'linkbtn', U.cal.reset);
+      re.type = 'button';
+      re.addEventListener('click', () =>
+        saveData({
+          falseAlarms: (settings.falseAlarms || []).map((m) =>
+            m.scope === result.facts.scope
+              ? Object.assign({}, m, { calib: false })
+              : m
+          )
+        })
+      );
+      q.appendChild(re);
+      score.appendChild(q);
+    }
+    if (active.length) {
+      const c = active[0],
         reason = el('p', 'reason');
       reason.appendChild(el('span', null, (T.cues[c.id] || [c.id])[0]));
       score.appendChild(reason);
     }
     // --- what to do: always visible on orange and red ---
-    if (t !== 'green') {
+    // O3: when the warning may be a false alarm, say why and list what to verify,
+    // using the "how to check" line of each cue found.
+    const fa = result.falseAlarm || { possible: false, reasons: [] };
+    if (t !== 'green' && fa.possible) {
+      const todo = el('section', 'todo maybe');
+      todo.appendChild(el('h2', null, U.fa.title));
+      fa.reasons.forEach((r) => todo.appendChild(el('p', 'fa-why', U.fa[r])));
+      todo.appendChild(el('p', 'fa-why', U.fa.verify));
+      const ol = el('ol');
+      [...new Set(active.map((c) => T.how[c.id]).filter(Boolean))].forEach(
+        (s) => ol.appendChild(el('li', null, s))
+      );
+      if (fa.reasons.includes('known-sender'))
+        ol.appendChild(el('li', null, U.fa.hacked));
+      if (result.facts.myContact) todo.appendChild(el('p', 'fa-why', U.fa.mine));
+      todo.appendChild(ol);
+      app.appendChild(todo);
+    } else if (t !== 'green') {
       const todo = el('section', 'todo ' + t);
       todo.appendChild(el('h2', null, T.advice));
       const ol = el('ol');
-      T.steps.forEach((s) => ol.appendChild(el('li', null, s)));
+      // Icon-led steps: stop, check, report (icons come from CSS).
+      ol.className = 'steps';
+      T.steps.forEach((s, i) => ol.appendChild(el('li', 'st st' + (i + 1), s)));
       todo.appendChild(ol);
       app.appendChild(todo);
     }
     // --- one button opens the details ---
-    const more = el('button', 'more', T.why);
+    // An accordion row: the details slide open below it (CSS grid-template-rows).
+    const more = el('button', 'more');
     more.type = 'button';
-    more.setAttribute('aria-expanded', String(open));
+    const label = el('span', 'more-label');
+    more.appendChild(label);
+    more.appendChild(el('span', 'chev'));
+    const acc = el('div', 'acc');
     const parts = el('section', 'parts');
-    parts.hidden = !open;
-    more.textContent = open ? T.hide : T.why;
+    parts.id = 'details';
+    more.setAttribute('aria-controls', 'details');
+    const setOpen = () => {
+      label.textContent = open ? T.hide : T.why;
+      more.setAttribute('aria-expanded', String(open));
+      acc.classList.toggle('open', open);
+      acc.inert = !open; // closed details are not reachable by keyboard or screen reader
+    };
+    setOpen();
     more.addEventListener('click', () => {
       open = !open;
-      parts.hidden = !open;
-      more.textContent = open ? T.hide : T.why;
-      more.setAttribute('aria-expanded', String(open));
+      setOpen();
     });
     app.appendChild(more);
     // Each section combines descriptive facts with the rules assigned to it.
     SECTIONS.forEach((key) => {
-      const cues = result.cues.filter((c) => c.section === key);
+      const all = result.cues.filter((c) => c.section === key);
+      const cues = all.filter((c) => !c.quieted);
       if (key === 'provider' && !cues.length) return;
       if (key === 'attachments' && !result.facts.attachments.length) return;
       const unread =
@@ -207,13 +305,18 @@
                 x.domain,
                 x.sender && !cues.length
                   ? I.senderSite
-                  : x.common
-                    ? I.commonSite
-                    : ''
+                  : x.redirector
+                    ? I.redirectSite
+                    : x.common
+                      ? I.commonSite
+                      : ''
               )
             );
           dl.classList.add('sites');
           body.appendChild(dl);
+          // Click tracking: the link goes through the email platform first (a middleman).
+          if (F.redirectors && F.redirectors.length)
+            info(I.redirect(F.redirectors.map(iso).join(lang === 'ar' ? '، ' : ', ')));
           if (F.allLinksToSender && !cues.length) info(I.allSender, 'good');
           if (!F.secureLinks) info(I.notSecure);
         }
@@ -239,12 +342,24 @@
             info(I.remind);
         } else info(I.noTopics, 'good');
       }
-      cues.forEach((c) => {
+      all.forEach((c) => {
         const [title, expl] = T.cues[c.id] || [c.id, ''];
-        const d = el('div', 'cue');
+        // Card tinted by strength: w3 strong (red), w2 warning (amber), w1 weak (neutral).
+        const d = el(
+          'div',
+          'cue w' + Math.min(3, c.weight) + (c.quieted ? ' quiet' : '')
+        );
+        if (c.quieted) d.appendChild(el('span', 'qtag', U.cal.tag));
         d.appendChild(el('b', null, title));
         d.appendChild(el('p', null, expl));
         if (c.evidence) d.appendChild(el('span', 'ev', c.evidence));
+        // O3: one concrete way to check this cue yourself.
+        if (T.how[c.id]) {
+          const how = el('p', 'how');
+          how.appendChild(el('b', null, U.howLabel));
+          how.appendChild(document.createTextNode(T.how[c.id]));
+          d.appendChild(how);
+        }
         body.appendChild(d);
       });
       if (!cues.length && key === 'pressure' && F.textRead)
@@ -255,7 +370,95 @@
       if (body.childNodes.length) part.appendChild(body);
       parts.appendChild(part);
     });
-    app.appendChild(parts);
+    // O3: "this warning is wrong", at the end of the details so the user sees the
+    // cues and how to check them first. Only on warnings (orange, red, or grey with cues).
+    const marked = (settings.falseAlarms || []).some((m) => m.key === result.key);
+    if ((active.length && t !== 'green') || marked)
+      parts.appendChild(markBox(result, U));
+    acc.appendChild(parts);
+    app.appendChild(acc);
+  }
+  // "This warning is wrong" (objective O3). Stored only in this browser
+  // (chrome.storage.local), never sent anywhere. A mark keeps a hash of the email, who it
+  // applies to (the sender's site, or the address for free mail), the cue ids, the
+  // language, the index and the date; never the text or the subject. Marking:
+  //  - adds the sender to the user's known contacts, unless a sender cue was found;
+  //  - after QUIET_AFTER marks for the same sender, weak cues stop counting for it
+  //    (engine.js, quietCues). Cues of weight 2 or 3 always count.
+  function markBox(result, U) {
+    const box = el('div', 'mark');
+    const list = settings.falseAlarms || [];
+    const contacts = settings.myContacts || [];
+    const mine = list.find((m) => m.key === result.key);
+    const F = result.facts;
+    const addr = String(F.senderAddr || '').toLowerCase();
+    const scope = F.scope || '';
+    const hasWeak = result.cues.some((c) => c.weight < 2);
+    const hasStrong = result.cues.some((c) => c.weight >= 2);
+    // A sender with a warning about the sender itself (lookalike, near miss, brand on
+    // free mail) is never added: that would trust the imitation.
+    const canAdd =
+      /@/.test(addr) &&
+      !F.senderKnown &&
+      !result.cues.some((c) => c.section === 'sender');
+    const line = (text, cls) => box.appendChild(el('p', cls || null, text));
+    if (mine) {
+      line(U.mark.done, 'mark-done');
+      if (mine.contact) line(U.mark.contactAdded(iso(mine.contact)));
+      if (F.quieted && F.quieted.length)
+        line(
+          U.mark.quietNow(
+            iso(scope),
+            F.quieted.map((id) => (BR_I18N[langNow()].cues[id] || [id])[0])
+              .join(langNow() === 'ar' ? '، ' : ', ')
+          )
+        );
+      else if (hasWeak && !hasStrong && scope) line(U.mark.oneMore(iso(scope)));
+      if (hasStrong) line(U.mark.strongStay);
+      line(U.mark.local);
+      const undo = el('button', 'linkbtn', U.mark.undo);
+      undo.type = 'button';
+      undo.addEventListener('click', () => {
+        const rest = list.filter((m) => m.key !== result.key);
+        const keep = mine.contact && rest.some((m) => m.contact === mine.contact);
+        saveData({
+          falseAlarms: rest,
+          myContacts: keep
+            ? contacts
+            : contacts.filter((a) => a !== mine.contact)
+        });
+      });
+      box.appendChild(undo);
+    } else {
+      line(U.mark.ask, 'mark-ask');
+      line(U.mark.what(canAdd), 'mark-what');
+      const btn = el('button', 'markbtn', U.mark.button);
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        const rec = {
+          key: result.key,
+          date: new Date().toISOString().slice(0, 10),
+          scope,
+          cues: result.cues.map((c) => c.id),
+          lang: result.lang,
+          percent: result.percent,
+          hint: !!(result.falseAlarm && result.falseAlarm.possible),
+          calib: true
+        };
+        if (canAdd) rec.contact = addr;
+        saveData({
+          falseAlarms: [rec].concat(list).slice(0, MAX_MARKS),
+          myContacts:
+            canAdd && !contacts.includes(addr) ? contacts.concat(addr) : contacts
+        });
+      });
+      box.appendChild(btn);
+    }
+    return box;
+  }
+  // Interface language currently shown.
+  function langNow() {
+    return document.documentElement.lang === 'ar' ? 'ar' : 'fr';
   }
   function empty(title, text) {
     const e = el('div', 'empty');
@@ -276,6 +479,19 @@
     if (hasChrome) chrome.storage.local.set(patch);
     render();
   }
+  // Save marks or contacts, then analyze the email again so the change shows at once.
+  function saveData(patch) {
+    Object.assign(settings, patch);
+    if (hasChrome) chrome.storage.local.set(patch, refresh);
+    else refresh();
+  }
+  function refresh() {
+    if (params.has('embed')) {
+      last = lastEmail ? BR_ENGINE.analyze(lastEmail, personal()) : null;
+      return render();
+    }
+    askTab();
+  }
   document
     .querySelectorAll('.seg button')
     .forEach((b) =>
@@ -291,17 +507,22 @@
   function loadResult() {
     // Demo mode: the demo inbox embeds this popup and posts the selected email to it.
     if (params.has('embed')) {
-      document.getElementById('foot').hidden = true;
+      document.getElementById('demoLink').hidden = true;
       document.body.style.width = '100%';
       window.addEventListener('message', (ev) => {
         if (!ev.data || ev.data.type !== 'BR_EMAIL') return;
-        last = ev.data.email ? BR_ENGINE.analyze(ev.data.email) : null;
+        lastEmail = ev.data.email || null;
+        last = lastEmail ? BR_ENGINE.analyze(lastEmail, personal()) : null;
         open = false;
         render();
       });
       window.parent.postMessage({ type: 'BR_READY' }, '*');
       return render();
     }
+    askTab();
+  }
+  // Ask the Gmail tab for its analysis (it reads the user's marks and contacts itself).
+  function askTab() {
     if (!(hasChrome && chrome.tabs)) return render();
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       if (!tabs || !tabs[0]) return render();

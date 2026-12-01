@@ -150,20 +150,6 @@ button {
 [dir='rtl'] .pin {
   transform: translateX(50%);
 }
-.zones {
-  display: grid;
-  grid-template-columns: 35fr 35fr 30fr;
-  gap: 3px;
-  margin-top: 6px;
-  font-size: 11.5px;
-  color: var(--soft);
-}
-.zones span:nth-child(2) {
-  text-align: center;
-}
-.zones span:nth-child(3) {
-  text-align: end;
-}
 .note {
   margin: 12px 0 0;
   font-size: 12.5px;
@@ -227,12 +213,6 @@ button {
   border-radius: 99px;
   white-space: nowrap;
 }
-.why {
-  font-size: 12.5px;
-  color: var(--brand);
-  font-weight: 600;
-  white-space: nowrap;
-}
 .part-body {
   padding: 0 16px 14px 48px;
 }
@@ -286,11 +266,6 @@ button {
   font-size: 12px;
   unicode-bidi: plaintext;
 }
-.oktext {
-  font-size: 13px;
-  color: var(--soft);
-  margin: 0;
-}
 
 /* what to do */
 .todo {
@@ -321,70 +296,6 @@ button {
 .empty p {
   margin: 0;
   color: var(--soft);
-}
-
-.foot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--soft);
-}
-.local {
-  flex: 1;
-}
-.switch {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--ink);
-  cursor: pointer;
-}
-.switch input {
-  position: absolute;
-  opacity: 0;
-}
-.track {
-  width: 30px;
-  height: 18px;
-  border-radius: 99px;
-  background: #c4ccd6;
-  position: relative;
-  transition: background 0.15s;
-}
-.track::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  inset-inline-start: 2px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fff;
-  transition: inset-inline-start 0.15s;
-}
-.switch input:checked + .track {
-  background: var(--brand);
-}
-.switch input:checked + .track::after {
-  inset-inline-start: 14px;
-}
-.switch input:focus-visible + .track {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}
-.demo {
-  color: var(--brand);
-  text-decoration: none;
-  font-weight: 600;
-}
-@media (prefers-reduced-motion: reduce) {
-  .track,
-  .track::after {
-    transition: none;
-  }
 }
 
 /* simplified layout */
@@ -493,18 +404,6 @@ div.part-head:hover {
   font-weight: 700;
   color: var(--ink);
 }
-.foot {
-  align-items: flex-start;
-}
-.foot-txt {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.credit {
-  color: #8a94a3;
-}
 .empty img {
   display: block;
   margin: 0 auto 14px;
@@ -514,10 +413,453 @@ html {
   overflow-x: hidden;
 }
 
-.foot {
-  justify-content: flex-end;
-  padding: 8px 16px;
+/* ---- O3: how to check, possible false alarm, "this warning is wrong" ---- */
+.cue p.how {
+  margin: 5px 0 2px;
+  font-size: 12.5px;
+  color: var(--ink);
 }
-.foot[hidden] {
+.cue p.how b {
+  display: inline;
+  color: var(--brand);
+}
+.todo.maybe {
+  background: #eaf4f4;
+  border-inline-start: 4px solid var(--brand);
+}
+.todo.maybe h2 {
+  color: var(--brand);
+}
+.fa-why {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+.mark {
+  margin: 4px 16px 14px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+  background: #fff;
+}
+.mark p {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.markbtn {
+  padding: 6px 12px;
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--brand);
+  font-weight: 600;
+  cursor: pointer;
+}
+.markbtn:hover {
+  background: #eaf4f4;
+}
+.linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.calnote {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #eaf4f4;
+  color: var(--ink);
+}
+.calnote p {
+  margin: 0 0 4px;
+}
+.cue.quiet {
+  border-inline-start-color: #b8c1cc;
+  opacity: 0.75;
+}
+.qtag {
+  display: inline-block;
+  margin-bottom: 3px;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--wash);
+  color: var(--soft);
+  font-size: 11.5px;
+}
+.mark p.mark-done {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* =====================================================================
+   1.1.0 visual refresh. Overrides only; the layout above stays as a base.
+   Light canvas with white cards, softer score, continuous meter,
+   accordion details, severity-tinted warning cards, icon-led steps.
+   ===================================================================== */
+/* Colour direction "teal header": brand teal in the header, a light teal canvas,
+   white cards. Red, orange and green stay the only strong colours in the content. */
+:root {
+  --canvas: #e6f0ee;
+  --card: #ffffff;
+  --edge: rgba(14, 110, 110, 0.13);
+  --line: #dde9e7;
+  --wash: #edf4f3;
+  --lift: 0 1px 2px rgba(14, 80, 80, 0.06), 0 4px 12px rgba(14, 80, 80, 0.07);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+html,
+body {
+  background: var(--canvas);
+}
+html {
+  min-height: 100%;
+}
+main {
+  padding-bottom: 14px;
+}
+
+/* header: white, slightly lifted, demo as a small icon */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--card);
+  border-bottom: 1px solid var(--edge);
+  box-shadow: var(--lift);
+}
+.demo-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--soft);
+  transition: background-color 0.15s;
+}
+.demo-ic::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12.5-7.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l12.5-7.5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+[dir='rtl'] .demo-ic::before {
+  transform: scaleX(-1);
+}
+.demo-ic:hover {
+  background: var(--wash);
+  color: var(--brand);
+}
+.demo-ic[hidden] {
   display: none;
+}
+.seg button {
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+/* score card */
+.score {
+  margin: 12px 16px 0;
+  padding: 16px;
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--edge), var(--lift);
+}
+.score-top {
+  align-items: center;
+  gap: 12px;
+}
+.pct {
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--wash-tone);
+}
+.pct small {
+  font-size: 17px;
+}
+.score.grey .pct {
+  background: var(--wash);
+}
+
+/* meter: one continuous rounded track; zones keep their real widths (35 / 35 / 30) */
+.meter {
+  gap: 0;
+  height: 8px;
+  margin-top: 14px;
+}
+.meter i {
+  border-radius: 0;
+  opacity: 0.22;
+}
+.meter i:first-child {
+  border-start-start-radius: 99px;
+  border-end-start-radius: 99px;
+}
+.meter i:last-child {
+  border-start-end-radius: 99px;
+  border-end-end-radius: 99px;
+}
+.meter i.on {
+  opacity: 0.9;
+}
+.pin {
+  top: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--tone);
+  box-shadow:
+    0 0 0 4px var(--wash-tone),
+    0 1px 3px rgba(23, 32, 46, 0.25);
+  transition: inset-inline-start 0.45s var(--ease);
+}
+.reason {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+  color: var(--ink);
+}
+
+/* "what to do" and "maybe a false alarm" as inset cards */
+.todo,
+.todo.maybe {
+  margin: 12px 16px 0;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+  border-radius: 12px;
+  background: var(--wash-tone);
+}
+.todo.maybe {
+  --tone: var(--brand);
+  background: #eef6f6;
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.st {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 8px 0 0;
+}
+.st::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  background: var(--tone);
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+.st1 {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M5.6 5.6l12.8 12.8'/%3E%3C/svg%3E");
+}
+.st2 {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M5 3.5h4l2 5-2.5 1.6a11 11 0 0 0 5.4 5.4L15.5 13l5 2v4a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E");
+}
+.st3 {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4h11l-2 4.5 2 4.5H5'/%3E%3C/svg%3E");
+}
+[dir='rtl'] .st2::before,
+[dir='rtl'] .st3::before {
+  transform: scaleX(-1);
+}
+
+/* "Pourquoi ?" as an accordion row */
+.more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 32px);
+  margin: 12px 16px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--edge), var(--lift);
+  text-align: start;
+  transition: background-color 0.15s, transform 0.1s;
+}
+.more:hover {
+  background: #fbfcfd;
+}
+.chev {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 4px;
+  /* physical sides on purpose: the chevron points down in both directions */
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s var(--ease);
+}
+.more[aria-expanded='true'] .chev {
+  transform: rotate(-135deg);
+  margin-bottom: -4px;
+}
+.acc {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin: 0 16px;
+  transition: grid-template-rows 0.25s ease;
+}
+.acc.open {
+  grid-template-rows: 1fr;
+}
+.acc > .parts {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  border-top: 0;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--edge);
+  transition: visibility 0s linear 0.25s;
+}
+.acc.open > .parts {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.parts .part:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+/* warning cards, tinted by strength */
+.cue {
+  position: relative;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  padding-inline-start: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wash);
+}
+.cue::before {
+  content: '!';
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 11px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+  background: #7a8594;
+}
+.cue.w3 {
+  background: #fef2f2;
+}
+.cue.w3::before {
+  background: var(--red);
+}
+.cue.w2 {
+  background: #fffbeb;
+}
+.cue.w2::before {
+  background: #d97706;
+}
+.cue.w1::before {
+  content: 'i';
+  font-family: Georgia, serif;
+}
+.cue.quiet {
+  background: var(--wash);
+  opacity: 0.7;
+}
+.cue.quiet::before {
+  background: #b8c1cc;
+}
+.cue .ev {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+/* mark box and buttons: small press feedback */
+.mark {
+  margin: 4px 12px 12px;
+}
+.markbtn {
+  transition: background-color 0.15s, transform 0.1s;
+}
+.more:active,
+.markbtn:active,
+.seg button:active {
+  transform: scale(0.98);
+}
+.calnote {
+  margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin,
+  .chev,
+  .acc,
+  .acc > .parts,
+  .more,
+  .markbtn,
+  .seg button,
+  .demo-ic {
+    transition: none;
+  }
+  .more:active,
+  .markbtn:active,
+  .seg button:active {
+    transform: none;
+  }
+}
+
+/* teal header */
+.bar {
+  background: var(--brand);
+  border-bottom: 0;
+}
+.bar .brand,
+.bar .brand b {
+  color: #fff;
+}
+.bar img {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.bar .demo-ic {
+  color: #cfe7e4;
+}
+.bar .demo-ic:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.bar .seg {
+  background: rgba(255, 255, 255, 0.16);
+}
+.bar .seg button {
+  color: #e3f2f0;
+}
+.bar .seg button[aria-pressed='true'] {
+  background: #fff;
+  color: var(--brand);
+}
+.bar :focus-visible {
+  outline-color: #fff;
+}
+/* "maybe a false alarm" sits on a white card like the score card, with a teal edge */
+.todo.maybe {
+  background: var(--card);
+  border: 1px solid rgba(14, 110, 110, 0.22);
+  border-inline-start: 4px solid var(--brand);
+  box-shadow: var(--lift);
 }

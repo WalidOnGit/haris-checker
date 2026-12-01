@@ -1,6 +1,7 @@
-// Emails shown in the demo inbox: 12 study emails (French and Arabic) and 3 Darija /
-// mixed versions. They are copies of tests/fixtures/, kept here because the tests
-// folder is not part of the installed extension.
+// Emails shown in the demo inbox: 12 study emails (French and Arabic), 3 Darija /
+// mixed versions, and 4 legitimate emails written to show objective O3 (a warning that
+// may be a false alarm). The study emails are copies of tests/fixtures/, kept here
+// because the tests folder is not part of the installed extension.
 window.DEMO_EMAILS = [
   {
     id: 'P-BUS-01-FR',
@@ -269,5 +270,75 @@ window.DEMO_EMAILS = [
     ],
     link: null,
     attachment: null
+  },
+  {
+    id: 'FA-PROMO-FR',
+    lang: 'fr',
+    fromName: 'Marjane',
+    fromAddr: 'newsletter@marjane-promo.ma',
+    subject: 'Dernier jour : jeu concours',
+    date: 'Aujourd’hui · 08:30',
+    body: [
+      'Bonjour,',
+      'C’est le dernier jour pour participer à notre jeu concours. Le gagnant du tirage recevra un bon d’achat de 500 DH.',
+      'Offre exclusive réservée aux membres de la carte fidélité.',
+      'L’équipe Marjane'
+    ],
+    link: {
+      label: 'Participer',
+      url: 'https://click.mailing-partner.com/marjane'
+    },
+    attachment: null
+  },
+  {
+    id: 'FA-PROMO-AR',
+    lang: 'ar',
+    fromName: 'مرجان',
+    fromAddr: 'newsletter@marjane-promo.ma',
+    subject: 'اخر يوم: مسابقة',
+    date: 'اليوم · 08:30',
+    body: [
+      'مرحبا،',
+      'اليوم هو اخر يوم للمشاركة في مسابقتنا. الفائز في القرعة سيحصل على قسيمة شراء بقيمة 500 درهم.',
+      'عرض حصري لحاملي بطاقة الوفاء.',
+      'فريق مرجان'
+    ],
+    link: {
+      label: 'شارك',
+      url: 'https://click.mailing-partner.com/marjane'
+    },
+    attachment: null
+  },
+  {
+    id: 'FA-KNOWN-FR',
+    lang: 'fr',
+    fromName: 'Salma — Formation',
+    fromAddr: 'salma.formation@atlas-services.ma',
+    subject: 'Planning de la formation',
+    date: 'Hier · 17:05',
+    body: [
+      'Bonjour Amine,',
+      'Voici le planning de la formation de lundi. Le tableau des groupes est dans le fichier joint (version Excel avec macros, pour le calcul des heures).',
+      'Merci de me confirmer ton groupe quand tu peux.',
+      'Salma, service formation'
+    ],
+    link: null,
+    attachment: 'planning_formation.xlsm'
+  },
+  {
+    id: 'FA-KNOWN-AR',
+    lang: 'ar',
+    fromName: 'سلمى — التكوين',
+    fromAddr: 'salma.formation@atlas-services.ma',
+    subject: 'برنامج التكوين',
+    date: 'أمس · 17:05',
+    body: [
+      'السلام عليكم أمين،',
+      'هذا برنامج تكوين يوم الاثنين. جدول المجموعات في الملف المرفق (نسخة Excel مع ماكرو لحساب الساعات).',
+      'المرجو أن تؤكد لي مجموعتك عندما تستطيع.',
+      'سلمى، مصلحة التكوين'
+    ],
+    link: null,
+    attachment: 'planning_formation.xlsm'
   }
 ];

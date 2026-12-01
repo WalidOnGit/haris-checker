@@ -18,6 +18,30 @@
     } catch (e) {}
     return a.href;
   }
+  // Gmail shows real attachments and link previews (YouTube videos, web pages) as the
+  // same kind of card under the message, both with a span.aV3 title. A preview card
+  // links to an outside site and its title is not a file name, so it is skipped.
+  function attachmentNames(msg) {
+    const own = /(^|\.)(google\.com|googleusercontent\.com)$/;
+    return Array.from(msg.querySelectorAll('span.aV3'))
+      .filter((n) => {
+        const card =
+          n.closest('.aZo, .aQy, .aQH > div, [download_url]') || n.parentElement;
+        const outside = Array.from(
+          (card && card.querySelectorAll('a[href]')) || []
+        ).some((a) => {
+          try {
+            return !own.test(new URL(a.href, location.href).hostname);
+          } catch (e) {
+            return false;
+          }
+        });
+        const name = n.textContent.trim();
+        // A file name ends with an extension (.pdf, .xlsm…); a page title usually does not.
+        return !outside && /\.[a-z0-9]{1,6}$/i.test(name);
+      })
+      .map((n) => n.textContent.trim());
+  }
   function currentMessage() {
     const msgs = Array.from(document.querySelectorAll(SEL.message)).filter(
       (m) => m.querySelector(SEL.body)
@@ -43,9 +67,7 @@
           links: anchors
             .map((a) => ({ text: a.textContent.trim(), href: realHref(a) }))
             .filter((l) => /^https?:/i.test(l.href || '')),
-          attachments: Array.from(msg.querySelectorAll('span.aV3'))
-            .map((n) => n.textContent.trim())
-            .filter(Boolean),
+          attachments: attachmentNames(msg),
           flags: {
             spam:
               /^#spam(\/|$)/.test(location.hash) ||
